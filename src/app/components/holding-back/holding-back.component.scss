@@ -1,0 +1,173 @@
+/* "What's holding you back?" page. Needs colors.css and page-header.css (fallbacks included). */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.hold {
+  width: min(760px, 90%);
+  margin: 40px auto 80px;
+  color: var(--color-text, #1e293b);
+}
+
+.hold a:not(.hold__cta) {
+  color: var(--color-accent, #d63a16);
+  font-weight: 600;
+}
+
+.hold a:not(.hold__cta):hover {
+  color: var(--color-accent-hover, #b32e10);
+}
+
+.hold__back {
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+.hold__intro {
+  margin: 0 0 40px;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+/* ---------- Groups ---------- */
+
+.group {
+  margin-bottom: 36px;
+}
+
+.group__title {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent, #d63a16);
+}
+
+/* ---------- One excuse ---------- */
+
+.excuse {
+  margin-bottom: 12px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 16px;
+  background: var(--color-bg, #ffffff);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.excuse:hover {
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.excuse[open] {
+  border-color: var(--color-accent-bright, #ff5a36);
+}
+
+.excuse__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  list-style: none; /* hides the default arrow */
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-navy, #0f172a);
+  border-radius: 16px;
+}
+
+.excuse__q::-webkit-details-marker {
+  display: none;
+}
+
+/* Orange plus that becomes a minus when open */
+.excuse__q::after {
+  content: "+";
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-navy, #0f172a);
+  color: var(--color-accent-bright, #ff5a36);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.excuse[open] .excuse__q::after {
+  content: "\2013";
+}
+
+.excuse__q:focus-visible {
+  outline: 3px solid var(--color-accent-bright, #ff5a36);
+  outline-offset: 2px;
+}
+
+.excuse__a {
+  padding: 0 22px 20px;
+}
+
+.excuse__a p {
+  margin: 0 0 12px;
+  line-height: 1.7;
+}
+
+.excuse__a p:last-child {
+  margin-bottom: 0;
+}
+
+.excuse__headline {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-accent, #d63a16);
+}
+
+.is-placeholder {
+  font-style: italic;
+  color: var(--color-text-muted, #64748b);
+}
+
+/* ---------- Closing call to action ---------- */
+
+.hold__end {
+  margin-top: 48px;
+  text-align: center;
+}
+
+.hold__endtext {
+  margin: 0 0 16px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-navy, #0f172a);
+}
+
+.hold__cta {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: var(--color-accent-bright, #ff5a36);
+  color: var(--color-navy, #0f172a);
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.hold__cta:hover {
+  background: var(--color-accent, #d63a16);
+  color: #ffffff;
+}
+
+@media screen and (max-width: 520px) {
+  .excuse__q {
+    padding: 16px 18px;
+    font-size: 1rem;
+  }
+
+  .excuse__a {
+    padding: 0 18px 18px;
+  }
+}

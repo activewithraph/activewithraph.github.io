@@ -22,6 +22,7 @@ import { ToolsComponent } from "./components/tools/tools.component";
 import { ToolsCaloriesComponent } from "./components/tools-calories/tools-calories.component";
 import { ToolsBmiComponent } from "./components/tools-bmi/tools-bmi.component";
 import { BmiCalculatorComponent } from "./components/bmi-calculator/bmi-calculator.component";
+import { HoldingBackComponent } from "./components/holding-back/holding-back.component";
 
 @NgModule({
   declarations: [
@@ -40,6 +41,7 @@ import { BmiCalculatorComponent } from "./components/bmi-calculator/bmi-calculat
     BlogPostComponent,
     ToolsHeartRateComponent,
     ToolsBmiComponent,
+    HoldingBackComponent
   ],
   imports: [
     BrowserModule,

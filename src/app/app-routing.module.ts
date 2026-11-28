@@ -11,6 +11,7 @@ import { StoryComponent } from "./components/story/story.component";
 import { ToolsCaloriesComponent } from "./components/tools-calories/tools-calories.component";
 import { ToolsHeartRateComponent } from "./components/tools-heart-rate/tools-heart-rate.component";
 import { ToolsBmiComponent } from "./components/tools-bmi/tools-bmi.component";
+import { HoldingBackComponent } from "./components/holding-back/holding-back.component";
 
 const routes: Routes = [
   { path: "", component: HomeComponent },
@@ -26,12 +27,13 @@ const routes: Routes = [
   { path: "tools/calories", component: ToolsCaloriesComponent },
   { path: "tools/heart-rate-zones", component: ToolsHeartRateComponent },
   { path: "tools/bmi", component: ToolsBmiComponent },
+  { path: "holding-back", component: HoldingBackComponent },
 ];
 
 @NgModule({
   imports: [
     RouterModule.forRoot(routes, {
-      scrollPositionRestoration: 'top',
+      scrollPositionRestoration: "top",
     }),
   ],
   exports: [RouterModule],

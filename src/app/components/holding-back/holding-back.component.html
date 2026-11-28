@@ -1,0 +1,198 @@
+<!-- Route: /holding-back. Each excuse is a native <details> element: it opens and closes without any
+     JavaScript and works with the keyboard and screen readers. To add an excuse, copy one <details> block.
+     Add the attribute "open" to a <details> if you want it to start open. -->
+<div class="d-flex flex-column w-100 min-vh-100 align-items-center">
+  <div class="page-header d-flex w-100 flex-column">
+    <div class="page-header__top w-100 d-flex p-4">
+      <app-social-media-links></app-social-media-links>
+      <div class="spacer"></div>
+      <app-menu></app-menu>
+    </div>
+    <h1 class="page-header__title">What's holding you back?</h1>
+  </div>
+
+  <main class="hold">
+    <div class="hold__back">
+      <a routerLink="/home">&larr; Back to home</a>
+    </div>
+
+    <p class="hold__intro">
+      Almost everyone has a reason to put off getting started. Maybe some of
+      these sound familiar. Here are a few common excuses and misconceptions,
+      along with some honest answers.
+    </p>
+
+    <!-- Group 1 -->
+    <section class="group" aria-labelledby="g-time">
+      <h2 class="group__title" id="g-time">Time and money</h2>
+
+      <details class="excuse">
+        <summary class="excuse__q">"I have no time"</summary>
+        <div class="excuse__a">
+          <p class="excuse__headline">
+            You have to make time for what matters.
+          </p>
+          <p>
+            Let's be honest: nobody has endless free time. Between work, family
+            and everything else going on, finding time to exercise can be
+            difficult. But if getting fitter and healthier is important to you,
+            you need to make it a priority. That might mean giving up a little
+            screen time, getting up earlier or rearranging your schedule. You
+            don't need hours every day, either. Start with a few realistic
+            sessions each week and make them part of your routine.
+          </p>
+        </div>
+      </details>
+
+      <details class="excuse">
+        <summary class="excuse__q">"A gym is too expensive"</summary>
+        <div class="excuse__a">
+          <p class="excuse__headline">You don't need a gym membership.</p>
+          <p>
+            You can get a good workout at home using your own body weight,
+            resistance bands and a pair of dumbbells. You don't need to buy
+            everything at once, either. Start with what you have and add
+            equipment as you need it. Walking, running and cycling are also
+            great ways to get active without a gym.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Group 2 -->
+    <section class="group" aria-labelledby="g-body">
+      <h2 class="group__title" id="g-body">Body and confidence</h2>
+
+      <details class="excuse">
+        <summary class="excuse__q">"I'll get bulky"</summary>
+        <div class="excuse__a">
+          <p class="excuse__headline">
+            Building lots of muscle takes time and consistent effort.
+          </p>
+          <p>
+            Strength training doesn't automatically make you bulky. Building
+            significant muscle takes sustained training, along with the right
+            nutrition. What you're more likely to notice is stronger muscles,
+            better posture, improved muscle definition and a body that's better
+            equipped for everyday life. You'll become stronger, fitter and more
+            capable, without suddenly getting big.
+          </p>
+        </div>
+      </details>
+
+      <details class="excuse">
+        <summary class="excuse__q">"I'm too out of shape to start"</summary>
+        <div class="excuse__a">
+          <p class="excuse__headline">
+            You don't have to be fit to get started.
+          </p>
+          <p>
+            That's the whole point of starting. You don't need to run 5K or lift
+            heavy weights on day one. Begin with something you can manage, even
+            if it's just a short walk. It might feel challenging at first, and
+            that's okay. Take your time, build gradually and give yourself
+            credit for showing up.
+          </p>
+        </div>
+      </details>
+
+      <details class="excuse">
+        <summary class="excuse__q">"I'm worried people will judge me"</summary>
+        <div class="excuse__a">
+          <p class="excuse__headline">
+            You don't have to prove anything to anyone.
+          </p>
+          <p>
+            Starting something new can feel uncomfortable, especially when you
+            think everyone around you is fitter or more experienced. But you
+            don't need to keep up with anyone else. Most people are focused on
+            their own workouts, not yours. If a busy gym feels intimidating,
+            start at home, go for a walk or find a beginner-friendly activity.
+            Build your confidence at your own pace. You're doing this for
+            yourself, not for anyone watching.
+          </p>
+        </div>
+      </details>
+
+      <details class="excuse">
+        <summary class="excuse__q">
+          "I need to lose weight before I start exercising"
+        </summary>
+        <div class="excuse__a">
+          <p class="excuse__headline">
+            You don't need to lose weight to start getting healthier.
+          </p>
+          <p>
+            Exercise isn't something you earn after losing weight. It's one of
+            the things that can help you get there. Strength training helps you
+            build and maintain muscle, while activities like walking, running
+            and cycling improve your cardiovascular fitness. Start at a level
+            that feels manageable and focus on becoming stronger and fitter. You
+            can work on your weight along the way.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Group 3 -->
+    <section class="group" aria-labelledby="g-mind">
+      <h2 class="group__title" id="g-mind">Knowledge and motivation</h2>
+
+      <details class="excuse">
+        <summary class="excuse__q">"I don't know where to start"</summary>
+        <div class="excuse__a">
+          <p class="excuse__headline">
+            You don't need to figure everything out at once.
+          </p>
+          <p>
+            Start with the basics. Work out where you're at, choose an activity
+            you enjoy and build a simple routine. You can learn as you go and
+            adjust along the way. That's exactly what this site is here for.
+            <a routerLink="/start">Find your starting point</a>.
+          </p>
+        </div>
+      </details>
+
+      <details class="excuse">
+        <summary class="excuse__q">
+          "I've tried before and it didn't last"
+        </summary>
+        <div class="excuse__a">
+          <p class="excuse__headline">
+            A fresh start doesn't mean starting from scratch.
+          </p>
+          <p>
+            Maybe you started too hard, expected results too quickly or tried to
+            fit a routine into an already busy life. That doesn't mean you can't
+            do it. Take what you've learned, make a few changes and find an
+            approach that works for you. It doesn't have to be all or nothing.
+          </p>
+        </div>
+      </details>
+
+      <details class="excuse">
+        <summary class="excuse__q">"I don't have the motivation"</summary>
+        <div class="excuse__a">
+          <p class="excuse__headline">
+            Don't wait for motivation. Build a habit.
+          </p>
+          <p>
+            Motivation is great when it's there, but it won't show up every day.
+            Instead of relying on it, schedule your workouts like any other
+            appointment. Start with two or three sessions a week, choose
+            activities you actually enjoy and make them realistic enough to fit
+            into your life. Some days you'll have to push yourself a little.
+            Over time, showing up becomes a habit rather than a daily decision.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <div class="hold__end">
+      <p class="hold__endtext">Ready to stop putting it off?</p>
+      <a class="hold__cta" routerLink="/start">Find your starting point</a>
+    </div>
+  </main>
+
+  <app-footer class="w-100 mt-auto"></app-footer>
+</div>
