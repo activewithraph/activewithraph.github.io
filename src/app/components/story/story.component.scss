@@ -97,7 +97,7 @@
   font-size: 0.9rem;
 }
 
-/* Lessons: numbered with orange discs */
+/* Lessons: an orange numbered disc, a bold title and the explanation underneath */
 .story__lessons {
   margin: 0;
   padding: 0;
@@ -107,19 +107,18 @@
 
 .story__lessons li {
   position: relative;
-  margin-bottom: 14px;
-  padding-left: 52px;
-  line-height: 1.6;
+  margin-bottom: 28px;
+  padding-left: 60px;
   counter-increment: lesson;
 }
 
 .story__lessons li::before {
-  content: counter(lesson);
+  content: counter(lesson, decimal-leading-zero);
   position: absolute;
   left: 0;
-  top: -2px;
-  width: 34px;
-  height: 34px;
+  top: 0;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -127,7 +126,22 @@
   background: var(--color-accent-bright, #ff5a36);
   color: var(--color-navy, #0f172a);
   font-style: normal;
+  font-size: 0.95rem;
   font-weight: 800;
+}
+
+.story__lesson-title {
+  margin: 0 0 6px;
+  /* 44px disc: line-height 44px centers the title on the disc */
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 44px;
+  color: var(--color-navy, #0f172a);
+}
+
+.story__lessons p {
+  margin: 0;
+  line-height: 1.65;
 }
 
 /* Mistakes: the mistake and the fix, side by side in one card */
