@@ -1,0 +1,146 @@
+/* "Find your starting point" hub. Needs colors.css and page-header.css (fallbacks included). */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.start {
+  width: min(680px, 90%);
+  margin: 40px auto 80px;
+  color: var(--color-text, #1e293b);
+}
+
+.start a.door,
+.start__back a {
+  text-decoration: none;
+}
+
+.start__back {
+  margin-bottom: 28px;
+  font-size: 0.95rem;
+}
+
+.start__back a {
+  font-weight: 600;
+  text-decoration: underline;
+  color: var(--color-accent, #d63a16);
+}
+
+.start__lead {
+  margin: 0 0 12px;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--color-navy, #0f172a);
+}
+
+.start__sub {
+  margin: 0 0 36px;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.is-placeholder {
+  font-style: italic;
+  color: var(--color-text-muted, #64748b);
+}
+
+/* ---------- Three doors, one under the other ---------- */
+
+.doors {
+  display: grid;
+  gap: 16px;
+}
+
+.door {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 24px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 16px;
+  background: var(--color-bg, #ffffff);
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.door:hover,
+.door:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+  color: inherit;
+}
+
+.door:focus-visible {
+  outline: 3px solid var(--color-navy, #0f172a);
+  outline-offset: 4px;
+}
+
+.door__num {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-navy, #0f172a);
+  color: var(--color-accent-bright, #ff5a36);
+  font-size: 1.3rem;
+  font-weight: 800;
+  transition: transform 0.4s ease;
+}
+
+.door:hover .door__num {
+  transform: scale(1.08);
+}
+
+.door__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.door__name {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--color-navy, #0f172a);
+}
+
+.door__text {
+  display: block;
+  line-height: 1.5;
+}
+
+.door__go {
+  flex: none;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--color-accent, #d63a16);
+}
+
+.door:hover .door__go {
+  color: var(--color-accent-hover, #b32e10);
+}
+
+.start__note {
+  margin: 40px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--color-text-muted, #64748b);
+}
+
+@media screen and (max-width: 520px) {
+  .door {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .door__num {
+    width: 44px;
+    height: 44px;
+  }
+}

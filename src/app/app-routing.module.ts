@@ -12,6 +12,8 @@ import { ToolsCaloriesComponent } from "./components/tools-calories/tools-calori
 import { ToolsHeartRateComponent } from "./components/tools-heart-rate/tools-heart-rate.component";
 import { ToolsBmiComponent } from "./components/tools-bmi/tools-bmi.component";
 import { HoldingBackComponent } from "./components/holding-back/holding-back.component";
+import { StartComponent } from "./components/start/start.component";
+import { StartNumbersComponent } from "./components/start-numbers/start-numbers.component";
 
 const routes: Routes = [
   { path: "", component: HomeComponent },
@@ -28,6 +30,8 @@ const routes: Routes = [
   { path: "tools/heart-rate-zones", component: ToolsHeartRateComponent },
   { path: "tools/bmi", component: ToolsBmiComponent },
   { path: "holding-back", component: HoldingBackComponent },
+  { path: "start", component: StartComponent },
+  { path: "start/numbers", component: StartNumbersComponent },
 ];
 
 @NgModule({

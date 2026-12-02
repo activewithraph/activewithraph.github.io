@@ -1,0 +1,67 @@
+<!-- Route: /start/numbers. Same template as the cardio and lifting pages. -->
+<div class="d-flex flex-column w-100 min-vh-100 align-items-center">
+  <div class="page-header d-flex w-100 flex-column">
+    <div class="page-header__top w-100 d-flex p-4">
+      <app-social-media-links></app-social-media-links>
+      <div class="spacer"></div>
+      <app-menu></app-menu>
+    </div>
+    <h1 class="page-header__title">Know what you eat</h1>
+  </div>
+
+  <main class="topic">
+    <div class="topic__back"><a routerLink="/start">&larr; Find your starting point</a></div>
+
+    <p class="topic__lead is-placeholder">
+      What it did for me: I thought I wasn't eating too much. Tracking my food showed me where my calories really came
+      from, and I lost weight.
+    </p>
+
+    <ol class="steps">
+      <li class="step">
+        <h2 class="step__title">Weight comes down to energy in and energy out</h2>
+        <p>
+          Food gives you energy, measured in calories. Your body uses energy all day, even when you rest. Eat about what
+          you use and your weight stays the same. Eat more than you use and your body stores the extra, mostly as fat,
+          so your weight goes up. Eat less than you use and it draws on those stores, so your weight goes down.
+        </p>
+        <details class="more">
+          <summary>Want to know more?</summary>
+          <p class="is-placeholder">A few extra lines: what a calorie deficit or surplus is, and why small differences add up.</p>
+        </details>
+      </li>
+
+      <li class="step">
+        <h2 class="step__title">Calculate your numbers</h2>
+        <p>
+          The calculator gives you a daily calorie target and the amounts of protein, carbs and fat that go with it.
+          It only takes a minute.
+        </p>
+        <a class="step__link" routerLink="/tools/calories">Open the calculator</a>
+        <details class="more">
+          <summary>What are protein, carbs and fat?</summary>
+          <p class="is-placeholder">One short line for each: what it is and why you need it.</p>
+        </details>
+      </li>
+
+      <li class="step">
+        <h2 class="step__title">Track what you eat</h2>
+        <p>
+          Weigh your food for a couple of weeks and write it down in a tracking app. You will see which foods carry
+          the most calories, often not the ones you expect.
+        </p>
+        <details class="more">
+          <summary>How do I track?</summary>
+          <p class="is-placeholder">Which app or method you use, and one tip that made it easier.</p>
+        </details>
+      </li>
+    </ol>
+
+    <div class="next">
+      <p class="next__label">Next step</p>
+      <a class="next__btn" routerLink="/start/cardio">Cardio</a>
+    </div>
+  </main>
+
+  <app-footer class="w-100 mt-auto"></app-footer>
+</div>

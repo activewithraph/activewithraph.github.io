@@ -1,0 +1,56 @@
+<!-- Route: /start. Keep this page short: an intro and three doors. Replace grey italic text (is-placeholder) with your own words. -->
+<div class="d-flex flex-column w-100 min-vh-100 align-items-center">
+  <div class="page-header d-flex w-100 flex-column">
+    <div class="page-header__top w-100 d-flex p-4">
+      <app-social-media-links></app-social-media-links>
+      <div class="spacer"></div>
+      <app-menu></app-menu>
+    </div>
+    <h1 class="page-header__title">Find your starting point</h1>
+  </div>
+
+  <main class="start">
+    <div class="start__back"><a routerLink="/home">&larr; Back to home</a></div>
+
+    <p class="start__lead">Don't know where to start? I understand.</p>
+    <p class="start__sub">
+      Keep it simple. This is what I do myself, and I'll guide you through it in a few small steps.
+    </p>
+
+    <nav class="doors" aria-label="Your three steps">
+      <a class="door" routerLink="/start/numbers">
+        <span class="door__num">1</span>
+        <span class="door__body">
+          <span class="door__name">Know what you eat</span>
+          <span class="door__text is-placeholder">Tracking my food showed me where my calories came from.</span>
+        </span>
+        <span class="door__go" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a class="door" routerLink="/start/cardio">
+        <span class="door__num">2</span>
+        <span class="door__body">
+          <span class="door__name">Get moving</span>
+          <span class="door__text is-placeholder">Running and cycling improved my endurance in everything I do.</span>
+        </span>
+        <span class="door__go" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a class="door" routerLink="/start/lifting">
+        <span class="door__num">3</span>
+        <span class="door__body">
+          <span class="door__name">Get stronger</span>
+          <span class="door__text is-placeholder">Lifting made me feel much stronger.</span>
+        </span>
+        <span class="door__go" aria-hidden="true">&rarr;</span>
+      </a>
+    </nav>
+
+    <p class="start__note">
+      This is my experience, not medical advice. If you have a health condition, check with your doctor before you
+      start.
+    </p>
+  </main>
+
+  <app-footer class="w-100 mt-auto"></app-footer>
+</div>

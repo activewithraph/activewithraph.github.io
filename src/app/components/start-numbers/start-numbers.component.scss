@@ -1,0 +1,242 @@
+/* Shared by /start/numbers, /start/cardio and /start/lifting. Needs colors.css and page-header.css. */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.topic {
+  width: min(680px, 90%);
+  margin: 40px auto 80px;
+  color: var(--color-text, #1e293b);
+}
+
+.topic a:not(.next__btn) {
+  color: var(--color-accent, #d63a16);
+  font-weight: 600;
+}
+
+.topic a:not(.next__btn):hover {
+  color: var(--color-accent-hover, #b32e10);
+}
+
+.topic p {
+  margin: 0 0 14px;
+  line-height: 1.7;
+}
+
+.topic__back {
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+.is-placeholder {
+  font-style: italic;
+  color: var(--color-text-muted, #64748b);
+}
+
+/* What it did for me: one short line in a navy band */
+.topic .topic__lead {
+  margin: 0 0 36px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: linear-gradient(var(--color-navy, #0f172a), #283550);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.topic .topic__lead.is-placeholder {
+  color: #cbd5e1;
+}
+
+/* Photo */
+.photo {
+  margin: 0 0 36px;
+}
+
+.photo__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+}
+
+.photo__img--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(var(--color-navy, #0f172a), #283550);
+  color: #9ca3ae;
+  font-weight: 700;
+}
+
+.photo figcaption {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Numbered steps ---------- */
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  margin-bottom: 32px;
+  padding-left: 64px;
+  counter-increment: step;
+}
+
+.step::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-accent-bright, #ff5a36);
+  color: var(--color-navy, #0f172a);
+  font-weight: 800;
+}
+
+.step__title {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 44px; /* centers the title on the 44px disc */
+  color: var(--color-navy, #0f172a);
+}
+
+.step__link {
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+.step__link::after {
+  content: " \2192";
+}
+
+/* Drill-down: closed by default */
+.more {
+  margin-top: 4px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--color-navy, #0f172a);
+  border-radius: 12px;
+}
+
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+.more summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--color-accent, #d63a16);
+}
+
+.more[open] summary::after {
+  content: "\2013";
+}
+
+.more summary:focus-visible {
+  outline: 3px solid var(--color-accent-bright, #ff5a36);
+  outline-offset: 2px;
+}
+
+.more > :not(summary) {
+  margin: 0;
+  padding: 0 16px 14px;
+}
+
+/* Two options side by side (cardio) */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pair__item {
+  padding: 16px 18px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 14px;
+  background: var(--color-bg, #ffffff);
+}
+
+.pair__name {
+  margin-bottom: 4px;
+  font-weight: 800;
+  color: var(--color-navy, #0f172a);
+}
+
+.pair__text {
+  line-height: 1.5;
+  color: var(--color-text-muted, #64748b);
+}
+
+/* ---------- Next step ---------- */
+
+.next {
+  margin-top: 48px;
+  text-align: center;
+}
+
+.topic .next__label {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #64748b);
+}
+
+.next__btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: var(--color-accent-bright, #ff5a36);
+  color: var(--color-navy, #0f172a);
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.next__btn:hover {
+  background: var(--color-accent, #d63a16);
+  color: #ffffff;
+}
+
+@media screen and (max-width: 520px) {
+  .step {
+    padding-left: 56px;
+  }
+
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

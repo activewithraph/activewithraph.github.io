@@ -1,6 +1,7 @@
 import { HttpClient, HttpClientModule } from "@angular/common/http";
 import { ToolsHeartRateComponent } from "./components/tools-heart-rate/tools-heart-rate.component";
 import { HeartRateCalculatorComponent } from "./components/heart-rate-calculator/heart-rate-calculator.component";
+import { StartComponent } from "./components/start/start.component";
 import { NgModule } from "@angular/core";
 import { BrowserModule } from "@angular/platform-browser";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
@@ -23,6 +24,7 @@ import { ToolsCaloriesComponent } from "./components/tools-calories/tools-calori
 import { ToolsBmiComponent } from "./components/tools-bmi/tools-bmi.component";
 import { BmiCalculatorComponent } from "./components/bmi-calculator/bmi-calculator.component";
 import { HoldingBackComponent } from "./components/holding-back/holding-back.component";
+import { StartNumbersComponent } from "./components/start-numbers/start-numbers.component";
 
 @NgModule({
   declarations: [
@@ -41,7 +43,9 @@ import { HoldingBackComponent } from "./components/holding-back/holding-back.com
     BlogPostComponent,
     ToolsHeartRateComponent,
     ToolsBmiComponent,
-    HoldingBackComponent
+    HoldingBackComponent,
+    StartComponent,
+    StartNumbersComponent
   ],
   imports: [
     BrowserModule,
