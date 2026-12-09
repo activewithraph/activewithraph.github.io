@@ -122,6 +122,16 @@
   color: var(--color-navy, #0f172a);
 }
 
+/* Small label that splits a long step into parts */
+.step__sub {
+  margin: 22px 0 6px !important;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent, #d63a16);
+}
+
 .step__link {
   display: inline-block;
   margin-bottom: 14px;
