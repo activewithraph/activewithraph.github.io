@@ -10,7 +10,8 @@
 
   <main class="w-100">
     <div class="back">
-      <a routerLink="/tools">&larr; Back to tools</a>
+      <a *ngIf="route.snapshot.queryParamMap.get('from') === 'numbers'; else backToTools" routerLink="/start/numbers">&larr; Back to know what you eat</a>
+      <ng-template #backToTools><a routerLink="/tools">&larr; Back to tools</a></ng-template>
     </div>
     <app-calorie-calculator></app-calorie-calculator>
   </main>

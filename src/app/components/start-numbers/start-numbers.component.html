@@ -173,7 +173,7 @@
           The calculator does it for you in about a minute. Enter your age, height, weight and how active you are, pick
           your goal, and you get your numbers.
         </p>
-        <a class="step__link" routerLink="/tools/calories">Open the calculator</a>
+        <a class="step__link" routerLink="/tools/calories" [queryParams]="{ from: 'numbers' }">Open the calculator</a>
 
         <p class="step__sub">Use them</p>
         <p>Here is how to use your kcal and macros:</p>
