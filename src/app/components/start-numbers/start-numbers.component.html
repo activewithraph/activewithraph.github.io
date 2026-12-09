@@ -10,198 +10,661 @@
   </div>
 
   <main class="topic">
-    <div class="topic__back"><a routerLink="/start">&larr; Find your starting point</a></div>
+    <div class="topic__back">
+      <a routerLink="/start">&larr; Find your starting point</a>
+    </div>
 
     <p class="topic__lead is-placeholder">
-      What it did for me: I learned that it wasn't about eating less, but understanding what I was eating. I discovered which foods were more energy-dense than I thought and learned to make smarter food choices.
+      What it did for me: I learned that it wasn't about eating less, but
+      understanding what I was eating. I discovered which foods were more
+      energy-dense than I thought and learned to make smarter food choices.
     </p>
 
     <ol class="steps">
       <li class="step">
-        <h2 class="step__title">Weight comes down to energy in and energy out</h2>
-        <p>Food gives you energy, measured in kilocalories (kcal). Your body uses energy all day, even when you're resting.</p>
-        <figure class="balance" role="img" aria-label="Three balance scales. Food eaten on one side, energy used on the other. When they are equal your weight stays the same. When you eat more than you use, the scale tips and your weight goes up. When you eat less, it tips the other way and your weight goes down.">
+        <h2 class="step__title">
+          Weight comes down to energy in and energy out
+        </h2>
+        <p>
+          Food gives you energy, measured in kilocalories (kcal). Your body uses
+          energy all day, even when you're resting.
+        </p>
+        <figure
+          class="balance"
+          role="img"
+          aria-label="Three balance scales. Food eaten on one side, energy used on the other. When they are equal your weight stays the same. When you eat more than you use, the scale tips and your weight goes up. When you eat less, it tips the other way and your weight goes down."
+        >
           <div class="balance__legend" aria-hidden="true">
-            <span class="balance__key"><i class="balance__dot balance__dot--food"></i>Food you eat</span>
-            <span class="balance__key"><i class="balance__dot balance__dot--energy"></i>Energy you use</span>
+            <span class="balance__key"
+              ><i class="balance__dot balance__dot--food"></i>Food you eat</span
+            >
+            <span class="balance__key"
+              ><i class="balance__dot balance__dot--energy"></i>Energy you
+              use</span
+            >
           </div>
           <div class="balance__row" aria-hidden="true">
             <div class="balance__item">
-          <svg class="bal__svg" viewBox="0 0 200 160" aria-hidden="true" focusable="false">
-            <polygon class="bal__stand" points="100,60 84,138 116,138" />
-            <rect class="bal__stand" x="66" y="136" width="68" height="8" rx="4" />
-            <line class="bal__beam" x1="31" y1="60" x2="169" y2="60" />
-            <line class="bal__string" x1="31" y1="60" x2="7" y2="94" />
-            <line class="bal__string" x1="31" y1="60" x2="55" y2="94" />
-            <circle class="bal__food" cx="31" cy="89" r="9" />
-            <path class="bal__pan" d="M3 94 h56 a28 14 0 0 1 -56 0 z" />
-            <line class="bal__string" x1="169" y1="60" x2="145" y2="94" />
-            <line class="bal__string" x1="169" y1="60" x2="193" y2="94" />
-            <circle class="bal__energy" cx="169" cy="89" r="9" />
-            <path class="bal__pan" d="M141 94 h56 a28 14 0 0 1 -56 0 z" />
-            <circle class="bal__pivot" cx="100" cy="60" r="7" />
-          </svg>
-              <div class="balance__caption">Equal<br /><strong>Same weight</strong></div>
+              <svg
+                class="bal__svg"
+                viewBox="0 0 200 160"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <polygon class="bal__stand" points="100,60 84,138 116,138" />
+                <rect
+                  class="bal__stand"
+                  x="66"
+                  y="136"
+                  width="68"
+                  height="8"
+                  rx="4"
+                />
+                <line class="bal__beam" x1="31" y1="60" x2="169" y2="60" />
+                <line class="bal__string" x1="31" y1="60" x2="7" y2="94" />
+                <line class="bal__string" x1="31" y1="60" x2="55" y2="94" />
+                <circle class="bal__food" cx="31" cy="89" r="9" />
+                <path class="bal__pan" d="M3 94 h56 a28 14 0 0 1 -56 0 z" />
+                <line class="bal__string" x1="169" y1="60" x2="145" y2="94" />
+                <line class="bal__string" x1="169" y1="60" x2="193" y2="94" />
+                <circle class="bal__energy" cx="169" cy="89" r="9" />
+                <path class="bal__pan" d="M141 94 h56 a28 14 0 0 1 -56 0 z" />
+                <circle class="bal__pivot" cx="100" cy="60" r="7" />
+              </svg>
+              <div class="balance__caption">
+                Equal<br /><strong>Same weight</strong>
+              </div>
             </div>
             <div class="balance__item">
-          <svg class="bal__svg" viewBox="0 0 200 160" aria-hidden="true" focusable="false">
-            <polygon class="bal__stand" points="100,60 84,138 116,138" />
-            <rect class="bal__stand" x="66" y="136" width="68" height="8" rx="4" />
-            <line class="bal__beam" x1="31" y1="72" x2="169" y2="48" />
-            <line class="bal__string" x1="31" y1="72" x2="7" y2="106" />
-            <line class="bal__string" x1="31" y1="72" x2="55" y2="106" />
-            <circle class="bal__food" cx="31" cy="97" r="13" />
-            <path class="bal__pan" d="M3 106 h56 a28 14 0 0 1 -56 0 z" />
-            <line class="bal__string" x1="169" y1="48" x2="145" y2="82" />
-            <line class="bal__string" x1="169" y1="48" x2="193" y2="82" />
-            <circle class="bal__energy" cx="169" cy="77" r="9" />
-            <path class="bal__pan" d="M141 82 h56 a28 14 0 0 1 -56 0 z" />
-            <circle class="bal__pivot" cx="100" cy="60" r="7" />
-          </svg>
-              <div class="balance__caption">More food<br /><strong>Weight goes up</strong></div>
+              <svg
+                class="bal__svg"
+                viewBox="0 0 200 160"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <polygon class="bal__stand" points="100,60 84,138 116,138" />
+                <rect
+                  class="bal__stand"
+                  x="66"
+                  y="136"
+                  width="68"
+                  height="8"
+                  rx="4"
+                />
+                <line class="bal__beam" x1="31" y1="72" x2="169" y2="48" />
+                <line class="bal__string" x1="31" y1="72" x2="7" y2="106" />
+                <line class="bal__string" x1="31" y1="72" x2="55" y2="106" />
+                <circle class="bal__food" cx="31" cy="97" r="13" />
+                <path class="bal__pan" d="M3 106 h56 a28 14 0 0 1 -56 0 z" />
+                <line class="bal__string" x1="169" y1="48" x2="145" y2="82" />
+                <line class="bal__string" x1="169" y1="48" x2="193" y2="82" />
+                <circle class="bal__energy" cx="169" cy="77" r="9" />
+                <path class="bal__pan" d="M141 82 h56 a28 14 0 0 1 -56 0 z" />
+                <circle class="bal__pivot" cx="100" cy="60" r="7" />
+              </svg>
+              <div class="balance__caption">
+                More food<br /><strong>Weight goes up</strong>
+              </div>
             </div>
             <div class="balance__item">
-          <svg class="bal__svg" viewBox="0 0 200 160" aria-hidden="true" focusable="false">
-            <polygon class="bal__stand" points="100,60 84,138 116,138" />
-            <rect class="bal__stand" x="66" y="136" width="68" height="8" rx="4" />
-            <line class="bal__beam" x1="31" y1="48" x2="169" y2="72" />
-            <line class="bal__string" x1="31" y1="48" x2="7" y2="82" />
-            <line class="bal__string" x1="31" y1="48" x2="55" y2="82" />
-            <circle class="bal__food" cx="31" cy="81" r="5" />
-            <path class="bal__pan" d="M3 82 h56 a28 14 0 0 1 -56 0 z" />
-            <line class="bal__string" x1="169" y1="72" x2="145" y2="106" />
-            <line class="bal__string" x1="169" y1="72" x2="193" y2="106" />
-            <circle class="bal__energy" cx="169" cy="101" r="9" />
-            <path class="bal__pan" d="M141 106 h56 a28 14 0 0 1 -56 0 z" />
-            <circle class="bal__pivot" cx="100" cy="60" r="7" />
-          </svg>
-              <div class="balance__caption">Less food<br /><strong>Weight goes down</strong></div>
+              <svg
+                class="bal__svg"
+                viewBox="0 0 200 160"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <polygon class="bal__stand" points="100,60 84,138 116,138" />
+                <rect
+                  class="bal__stand"
+                  x="66"
+                  y="136"
+                  width="68"
+                  height="8"
+                  rx="4"
+                />
+                <line class="bal__beam" x1="31" y1="48" x2="169" y2="72" />
+                <line class="bal__string" x1="31" y1="48" x2="7" y2="82" />
+                <line class="bal__string" x1="31" y1="48" x2="55" y2="82" />
+                <circle class="bal__food" cx="31" cy="81" r="5" />
+                <path class="bal__pan" d="M3 82 h56 a28 14 0 0 1 -56 0 z" />
+                <line class="bal__string" x1="169" y1="72" x2="145" y2="106" />
+                <line class="bal__string" x1="169" y1="72" x2="193" y2="106" />
+                <circle class="bal__energy" cx="169" cy="101" r="9" />
+                <path class="bal__pan" d="M141 106 h56 a28 14 0 0 1 -56 0 z" />
+                <circle class="bal__pivot" cx="100" cy="60" r="7" />
+              </svg>
+              <div class="balance__caption">
+                Less food<br /><strong>Weight goes down</strong>
+              </div>
             </div>
           </div>
         </figure>
         <ul class="bullets">
           <li>Eat about what you use, and your weight stays the same.</li>
-          <li>Eat more than you use, and your body stores the extra, mostly as fat. Your weight goes up.</li>
-          <li>Eat less than you use, and your body uses stored energy to make up the difference. Your weight goes down.</li>
+          <li>
+            Eat more than you use, and your body stores the extra, mostly as
+            fat. Your weight goes up.
+          </li>
+          <li>
+            Eat less than you use, and your body uses stored energy to make up
+            the difference. Your weight goes down.
+          </li>
         </ul>
         <details class="more">
           <summary>Want to know more?</summary>
-          <p><strong>Calorie, kcal and calorie.</strong> A calorie (cal) is a small unit of energy: about the energy needed to warm 1 gram of water by 1&nbsp;&deg;C. A kilocalorie (kcal) is 1,000 cal. The energy in food is given in kcal. A capital-C Calorie (Cal) means the same as a kcal, and so does the everyday word "calorie" when it is used for food. On this page I use kcal, so the numbers are exact.</p>
-          <p><strong>Deficit and surplus.</strong> Eating less than you use is an energy deficit. Eating more than you use is an energy surplus. A deficit is what makes weight go down, and a surplus is what makes it go up.</p>
-          <p><strong>How much is a kilo?</strong> As a rule of thumb, 1 kg of body fat holds roughly 7,700 kcal. An extra 200 kcal a day, about a small handful of nuts or a sweet drink, adds up to that in about 5 to 6 weeks.</p>
-          <figure class="kilo" role="img" aria-label="Each orange square is one day with 200 extra kilocalories. About 38 of those days add up to roughly 7,700 kilocalories, which is about 1 kilogram of body fat.">
-            <svg class="kilo__svg" viewBox="0 0 400 128" aria-hidden="true" focusable="false">
+          <p>
+            <strong>Calorie, kcal and calorie.</strong> A calorie (cal) is a
+            small unit of energy: about the energy needed to warm 1 gram of
+            water by 1&nbsp;&deg;C. A kilocalorie (kcal) is 1,000 cal. The
+            energy in food is given in kcal. A capital-C Calorie (Cal) means the
+            same as a kcal, and so does the everyday word "calorie" when it is
+            used for food. On this page I use kcal, so the numbers are exact.
+          </p>
+          <p>
+            <strong>Deficit and surplus.</strong> Eating less than you use is an
+            energy deficit. Eating more than you use is an energy surplus. A
+            deficit is what makes weight go down, and a surplus is what makes it
+            go up.
+          </p>
+          <p>
+            <strong>How much is a kilo?</strong> As a rule of thumb, 1 kg of
+            body fat holds roughly 7,700 kcal. An extra 200 kcal a day, about a
+            small handful of nuts or a sweet drink, adds up to that in about 5
+            to 6 weeks.
+          </p>
+          <figure
+            class="kilo"
+            role="img"
+            aria-label="Each orange square is one day with 200 extra kilocalories. About 38 of those days add up to roughly 7,700 kilocalories, which is about 1 kilogram of body fat."
+          >
+            <svg
+              class="kilo__svg"
+              viewBox="0 0 400 128"
+              aria-hidden="true"
+              focusable="false"
+            >
               <g>
-                <rect class="kilo__day" x="0" y="0" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="22" y="0" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="44" y="0" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="66" y="0" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="88" y="0" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="110" y="0" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="132" y="0" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="0" y="22" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="22" y="22" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="44" y="22" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="66" y="22" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="88" y="22" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="110" y="22" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="132" y="22" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="0" y="44" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="22" y="44" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="44" y="44" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="66" y="44" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="88" y="44" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="110" y="44" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="132" y="44" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="0" y="66" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="22" y="66" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="44" y="66" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="66" y="66" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="88" y="66" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="110" y="66" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="132" y="66" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="0" y="88" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="22" y="88" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="44" y="88" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="66" y="88" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="88" y="88" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="110" y="88" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="132" y="88" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="0" y="110" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="22" y="110" width="18" height="18" rx="4" />
-                <rect class="kilo__day" x="44" y="110" width="18" height="18" rx="4" />
+                <rect
+                  class="kilo__day"
+                  x="0"
+                  y="0"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="22"
+                  y="0"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="44"
+                  y="0"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="66"
+                  y="0"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="88"
+                  y="0"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="110"
+                  y="0"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="132"
+                  y="0"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="0"
+                  y="22"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="22"
+                  y="22"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="44"
+                  y="22"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="66"
+                  y="22"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="88"
+                  y="22"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="110"
+                  y="22"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="132"
+                  y="22"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="0"
+                  y="44"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="22"
+                  y="44"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="44"
+                  y="44"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="66"
+                  y="44"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="88"
+                  y="44"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="110"
+                  y="44"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="132"
+                  y="44"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="0"
+                  y="66"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="22"
+                  y="66"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="44"
+                  y="66"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="66"
+                  y="66"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="88"
+                  y="66"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="110"
+                  y="66"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="132"
+                  y="66"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="0"
+                  y="88"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="22"
+                  y="88"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="44"
+                  y="88"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="66"
+                  y="88"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="88"
+                  y="88"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="110"
+                  y="88"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="132"
+                  y="88"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="0"
+                  y="110"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="22"
+                  y="110"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
+                <rect
+                  class="kilo__day"
+                  x="44"
+                  y="110"
+                  width="18"
+                  height="18"
+                  rx="4"
+                />
               </g>
-              <text class="kilo__sym" x="184" y="74.0" text-anchor="middle">=</text>
+              <text class="kilo__sym" x="184" y="74.0" text-anchor="middle">
+                =
+              </text>
               <g transform="translate(250 18.0)">
-                <rect class="kilo__block" x="0" y="0" width="132" height="92" rx="14" />
-                <text class="kilo__big" x="66" y="42" text-anchor="middle">1 kg</text>
-                <text class="kilo__small" x="66" y="66" text-anchor="middle">body fat</text>
+                <rect
+                  class="kilo__block"
+                  x="0"
+                  y="0"
+                  width="132"
+                  height="92"
+                  rx="14"
+                />
+                <text class="kilo__big" x="66" y="42" text-anchor="middle">
+                  1 kg
+                </text>
+                <text class="kilo__small" x="66" y="66" text-anchor="middle">
+                  body fat
+                </text>
               </g>
             </svg>
             <figcaption class="kilo__caption" aria-hidden="true">
-              <span class="kilo__key"></span> One day with 200 extra kcal. About 38 days add up to roughly 7,700 kcal, or 1 kg of body fat.
+              <span class="kilo__key"></span> One day with 200 extra kcal. About
+              38 days add up to roughly 7,700 kcal, or 1 kg of body fat.
             </figcaption>
           </figure>
-          <p><strong>Small differences add up.</strong> You don't need big changes. The same works in the other direction: a small, steady deficit you can keep up beats a big one you drop after two weeks. It is an estimate, not an exact rule, because your body adapts along the way.</p>
-          <p><strong>Give it time.</strong> Your weight moves up and down by a kilo or so from day to day because of water and what you ate. Look at the trend over a few weeks, not at one morning on the scale.</p>
+          <p>
+            <strong>Small differences add up.</strong> You don't need big
+            changes. The same works in the other direction: a small, steady
+            deficit you can keep up beats a big one you drop after two weeks. It
+            is an estimate, not an exact rule, because your body adapts along
+            the way.
+          </p>
+          <p>
+            <strong>Give it time.</strong> Your weight moves up and down by a
+            kilo or so from day to day because of water and what you ate. Look
+            at the trend over a few weeks, not at one morning on the scale.
+          </p>
         </details>
       </li>
 
       <li class="step">
-        <h2 class="step__title">Calculate your numbers</h2>
+        <h2 class="step__title">Know your numbers</h2>
         <p>
-          Your weight depends on the food you eat and the energy you use. Your numbers show you where you stand, so you
-          stop guessing.
+          Your weight is influenced by the balance between the energy you get
+          from food and the energy your body uses. Knowing your numbers helps
+          you understand that balance and make informed choices instead of
+          guessing.
         </p>
         <ul class="bullets">
-          <li><strong>Energy you use:</strong> how many kcal your body burns in a day.</li>
-          <li><strong>Your target:</strong> how many kcal to eat to lose, keep or gain weight.</li>
-          <li><strong>Your macros:</strong> how to split your kcal target over protein, carbs and fat.</li>
+          <li>
+            <strong>Energy you use:</strong> how many kcal your body burns in a
+            day.
+          </li>
+          <li>
+            <strong>Your target:</strong> how many kcal to aim for to lose,
+            maintain or gain weight.
+          </li>
+          <li>
+            <strong>Your macros:</strong> how to divide those kcal between
+            protein, carbs and fat.
+          </li>
         </ul>
         <details class="more">
           <summary>What are protein, carbs and fat?</summary>
-          <p>These three are called macros (short for macronutrients). They are the main nutrients that provide your body with energy, measured in kcal.</p>
-          <p><strong>Protein</strong> (4 kcal per gram) helps your body build and repair muscles and other tissues. It also helps you feel full and satisfied. Think meat, fish, eggs, dairy, beans and tofu.</p>
-          <p><strong>Carbohydrates</strong> (4 kcal per gram) are your body's main source of quick energy. They're especially important when you're training, running or cycling. Think bread, rice, pasta, potatoes, oats and fruit.</p>
-          <p><strong>Fat</strong> (9 kcal per gram) helps your body produce hormones and absorb vitamins A, D, E and K. It also provides energy. Think oil, nuts, avocado and fatty fish.</p>
-          <p>Fat provides more than twice the energy per gram compared to protein and carbs. That's why even small amounts can add up quickly. Fat isn't bad, though: your body needs it!</p>
-          <p>You don't have to hit your macros exactly. Focus on eating a good balance of all three, and let the calculator handle the maths.</p>
+          <p>
+            These three are called macros (short for macronutrients). They are
+            the main nutrients that provide your body with energy, measured in
+            kcal.
+          </p>
+          <p>
+            <strong>Protein</strong> (4 kcal per gram) helps your body build and
+            repair muscles and other tissues. It also helps you feel full and
+            satisfied. Think meat, fish, eggs, dairy, beans and tofu.
+          </p>
+          <p>
+            <strong>Carbohydrates</strong> (4 kcal per gram) are your body's
+            main source of quick energy. They're especially important when
+            you're training, running or cycling. Think bread, rice, pasta,
+            potatoes, oats and fruit.
+          </p>
+          <p>
+            <strong>Fat</strong> (9 kcal per gram) helps your body produce
+            hormones and absorb vitamins A, D, E and K. It also provides energy.
+            Think oil, nuts, avocado and fatty fish.
+          </p>
+          <p>
+            Fat provides more than twice the energy per gram compared to protein
+            and carbs. That's why even small amounts can add up quickly. Fat
+            isn't bad, though: your body needs it!
+          </p>
+          <p>
+            You don't have to hit your macros exactly. Focus on eating a good
+            balance of all three, and let the calculator handle the maths.
+          </p>
         </details>
 
-        <p class="step__sub">Work them out</p>
         <p>
-          The calculator does it for you in about a minute. Enter your age, height, weight and how active you are, pick
-          your goal, and you get your numbers.
+          No need to work it all out yourself. Enter your age, height, weight
+          and activity level, choose your goal, and the calculator does the
+          maths for you in about a minute.
         </p>
-        <a class="step__link" routerLink="/tools/calories" [queryParams]="{ from: 'numbers' }">Open the calculator</a>
+        <a
+          class="step__link"
+          routerLink="/tools/calories"
+          [queryParams]="{ from: 'numbers' }"
+          >Open the calculator</a
+        >
 
-        <p class="step__sub">Use them</p>
-        <p>Here is how to use your kcal and macros:</p>
-        <ul class="bullets">
-          <li>Eat around your kcal target for a few weeks. Weigh yourself once a week, on the same day and at the same time, ideally in the morning before you eat or drink.</li>
-          <li>Is your weight going in the direction you want over those weeks? Then keep going.</li>
-          <li>If not, change your kcal target a little: eat a bit less to lose weight, or a bit more to gain.</li>
-          <li>Then stay on the new kcal target for a few weeks again, and keep weighing yourself weekly.</li>
-        </ul>
-        <p>Change only one thing at a time and give it a few weeks. Your weight needs time to respond.</p>
+        <p>
+          Now you have a starting point. But what do those numbers mean for the
+          food you actually eat? That's where tracking comes in.
+        </p>
       </li>
 
       <li class="step">
-        <h2 class="step__title">Track what you eat</h2>
+        <h2 class="step__title">Put your numbers into practice</h2>
+
         <p>
-          Weigh your food for a couple of weeks and write it down in a tracking app. You will see which foods carry
-          the most kcal, often not the ones you expect.
+          Now it's time to put those numbers to use. Track what you eat to see
+          how your everyday food choices compare with your targets.
         </p>
+
+        <p class="step__sub">Track what you eat</p>
+        <p>
+          Use a tracking app to log your food for a couple of weeks. Weighing
+          your portions at first can help you understand how much you're
+          actually eating. You'll discover which foods contribute the most
+          kcal, often not the ones you expect.
+        </p>
+
+        <p>
+          Compare what you eat with your daily kcal target. Your macros also
+          give you an idea of how much protein, carbs and fat you're getting.
+        </p>
+
         <details class="more">
           <summary>How do I track?</summary>
-          <p class="is-placeholder">Which app or method you use, and one tip that made it easier.</p>
+          <p>
+            I use <strong>MyFitnessPal</strong> to track what I eat. Adding food is easy: you can simply scan the barcode of a product, and the app automatically adds its nutritional information, including kcal, protein, carbs and fat.
+          </p>
+          <p>
+            To get an accurate picture of what you're eating, weigh your portions, especially when you're just starting out. Enter the weight in the app, and it calculates the nutritional values for you.
+          </p>
+          <p>
+            Throughout the day, I fill in my food diary with everything I eat and drink. This gives me a clear overview of my daily intake and helps me see how it compares with my targets.
+          </p>
+          <p>
+            At first, it might take a little time to log everything, but you quickly get used to it. Over time, you'll also become better at estimating portion sizes without having to weigh everything.
+          </p>
         </details>
+
+        <p class="step__sub">Check your progress</p>
+        <p>
+          Follow your kcal target for a few weeks and weigh yourself regularly,
+          under similar conditions. Look at the trend, not individual weigh-ins.
+        </p>
+        <ul class="bullets">
+          <li>Is your weight moving in the direction you want? Keep going.</li>
+          <li>
+            Is it not moving as expected? Adjust your kcal target slightly.
+          </li>
+          <li>
+            Give your body a few more weeks to respond before making another
+            change.
+          </li>
+        </ul>
+        <p>
+          Make small adjustments you can stick with. You don't need to get
+          everything perfect from day one.
+        </p>
       </li>
     </ol>
 
     <div class="next">
       <p class="next__label">Next step</p>
-      <a class="next__btn" routerLink="/start/cardio">Get moving</a>
+      <a class="next__btn" routerLink="/start/lifting">Get stronger</a>
     </div>
   </main>
 
