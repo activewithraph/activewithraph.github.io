@@ -1,12 +1,11 @@
 <div class="d-flex flex-column w-100 min-vh-100 align-items-center">
-  <div class="home-header d-flex w-100 flex-column">
+  <div
+    class="home-header d-flex w-100 flex-column"
+    [style.--banner-sky]="banner.sky"
+    [style.--banner-top]="banner.top"
+  >
     <div class="home-header__runner">
-      <img
-        src="assets/images/runner-banner.webp"
-        alt="Raph running in the rain"
-        width="1087"
-        height="1446"
-      />
+      <img [src]="banner.image" [alt]="banner.alt" width="1087" height="1446" />
     </div>
 
     <div class="home-header__top w-100 d-flex p-4">
@@ -27,7 +26,7 @@
           href="https://www.instagram.com/activewithraph/"
           target="_blank"
           rel="noopener noreferrer"
-          >Follow on Instagram</a
+          >Follow me on Instagram</a
         >
       </div>
     </div>

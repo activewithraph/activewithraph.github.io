@@ -14,6 +14,7 @@ import { ToolsBmiComponent } from "./components/tools-bmi/tools-bmi.component";
 import { HoldingBackComponent } from "./components/holding-back/holding-back.component";
 import { StartComponent } from "./components/start/start.component";
 import { StartNumbersComponent } from "./components/start-numbers/start-numbers.component";
+import { StartLiftingComponent } from "./components/start-lifting/start-lifting.component";
 
 const routes: Routes = [
   { path: "", component: HomeComponent },
@@ -32,6 +33,7 @@ const routes: Routes = [
   { path: "holding-back", component: HoldingBackComponent },
   { path: "start", component: StartComponent },
   { path: "start/numbers", component: StartNumbersComponent },
+  { path: "start/lifting", component: StartLiftingComponent },
 ];
 
 @NgModule({
