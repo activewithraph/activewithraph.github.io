@@ -3,179 +3,401 @@
     <!-- Start: work out calories, or enter them -->
     <fieldset class="card card--mode">
       <legend class="sr-only">How do you want to start?</legend>
-      <div class="seg seg--wide" role="radiogroup" aria-label="How do you want to start?">
-        <label *ngFor="let m of modeOptions"><input type="radio" formControlName="mode" [value]="m.value" /><span>{{ m.label }}</span></label>
+      <div
+        class="seg seg--wide"
+        role="radiogroup"
+        aria-label="How do you want to start?"
+      >
+        <label *ngFor="let m of modeOptions"
+          ><input
+            type="radio"
+            formControlName="mode"
+            [value]="m.value"
+          /><span>{{ m.label }}</span></label
+        >
       </div>
     </fieldset>
 
     <!-- Path A: someone who already knows their calories -->
     <fieldset class="card" *ngIf="isKnown">
-      <legend class="step"><span class="step__num">1</span>Your calories and weight</legend>
+      <legend class="step">
+        <span class="step__num">1</span>Your calories and weight
+      </legend>
 
       <div class="field">
         <span class="field__label" id="units-label-known">Units</span>
         <div class="seg" role="radiogroup" aria-labelledby="units-label-known">
-          <label *ngFor="let u of unitOptions"><input type="radio" formControlName="units" [value]="u.value" /><span>{{ u.label }}</span></label>
+          <label *ngFor="let u of unitOptions"
+            ><input
+              type="radio"
+              formControlName="units"
+              [value]="u.value"
+            /><span>{{ u.label }}</span></label
+          >
         </div>
-        <p class="field__hint">{{ isImperial ? 'Pounds.' : 'Kilograms.' }} The macros are in grams either way.</p>
+        <p class="field__hint">
+          {{ isImperial ? "Pounds." : "Kilograms." }} The macros are in grams
+          either way.
+        </p>
       </div>
 
       <div class="field field--spaced">
-        <label class="field__label" for="known-calories">Calories per day</label>
-        <div class="box"><input id="known-calories" type="number" inputmode="numeric" formControlName="knownCalories" /><span class="box__unit">kcal</span></div>
-        <p class="field__error" *ngIf="showError(form.controls.knownCalories)">Enter a value between 1,000 and 6,000 kcal.</p>
+        <label class="field__label" for="known-calories"
+          >Calories per day</label
+        >
+        <div class="box">
+          <input
+            id="known-calories"
+            type="number"
+            inputmode="numeric"
+            formControlName="knownCalories"
+          /><span class="box__unit">kcal</span>
+        </div>
+        <p class="field__error" *ngIf="showError(form.controls.knownCalories)">
+          Enter a value between 1,000 and 6,000 kcal.
+        </p>
       </div>
 
       <div class="field field--spaced" *ngIf="!isImperial">
         <label class="field__label" for="weight-known">Body weight</label>
-        <div class="box"><input id="weight-known" type="number" inputmode="decimal" step="0.1" formControlName="weightKg" /><span class="box__unit">kg</span></div>
-        <p class="field__error" *ngIf="showError(form.controls.weightKg)">Enter a weight between 35 and 250 kg.</p>
+        <div class="box">
+          <input
+            id="weight-known"
+            type="number"
+            inputmode="decimal"
+            step="0.1"
+            formControlName="weightKg"
+          /><span class="box__unit">kg</span>
+        </div>
+        <p class="field__error" *ngIf="showError(form.controls.weightKg)">
+          Enter a weight between 35 and 250 kg.
+        </p>
       </div>
       <div class="field field--spaced" *ngIf="isImperial">
         <label class="field__label" for="weight-lb-known">Body weight</label>
-        <div class="box"><input id="weight-lb-known" type="number" inputmode="decimal" step="0.1" formControlName="weightLb" /><span class="box__unit">lb</span></div>
-        <p class="field__error" *ngIf="showError(form.controls.weightLb)">Enter a weight between 77 and 550 lb.</p>
+        <div class="box">
+          <input
+            id="weight-lb-known"
+            type="number"
+            inputmode="decimal"
+            step="0.1"
+            formControlName="weightLb"
+          /><span class="box__unit">lb</span>
+        </div>
+        <p class="field__error" *ngIf="showError(form.controls.weightLb)">
+          Enter a weight between 77 and 550 lb.
+        </p>
       </div>
 
-      <p class="field__hint">Your target should already take your goal into account: losing weight, maintaining or gaining weight.</p>
+      <p class="field__hint">
+        Your target should already take your goal into account: losing weight,
+        maintaining or gaining weight.
+      </p>
     </fieldset>
 
     <!-- Path B: work out the calories (steps 1 to 4) -->
     <ng-container *ngIf="!isKnown">
-    <!-- 1. About you -->
-    <fieldset class="card">
-      <legend class="step"><span class="step__num">1</span>About you</legend>
+      <!-- 1. About you -->
+      <fieldset class="card">
+        <legend class="step"><span class="step__num">1</span>About you</legend>
 
-      <div class="field">
-        <span class="field__label" id="units-label">Units</span>
-        <div class="seg" role="radiogroup" aria-labelledby="units-label">
-          <label *ngFor="let u of unitOptions"><input type="radio" formControlName="units" [value]="u.value" /><span>{{ u.label }}</span></label>
-        </div>
-        <p class="field__hint">{{ isImperial ? 'Pounds, feet and inches.' : 'Kilograms and centimetres.' }}</p>
-      </div>
-
-      <div class="field field--spaced">
-        <span class="field__label" id="sex-label">Sex</span>
-        <div class="seg" role="radiogroup" aria-labelledby="sex-label">
-          <label><input type="radio" formControlName="sex" value="male" /><span>Male</span></label>
-          <label><input type="radio" formControlName="sex" value="female" /><span>Female</span></label>
-        </div>
-        <p class="field__hint">Used in the formula for resting energy (Mifflin-St Jeor).</p>
-      </div>
-
-      <div class="fields">
         <div class="field">
-          <label class="field__label" for="age">Age</label>
-          <div class="box"><input id="age" type="number" inputmode="numeric" formControlName="age" /><span class="box__unit">years</span></div>
-          <p class="field__error" *ngIf="showError(form.controls.age)">Enter an age between 18 and 99.</p>
-        </div>
-
-        <!-- Height -->
-        <div class="field" *ngIf="!isImperial">
-          <label class="field__label" for="height">Height</label>
-          <div class="box"><input id="height" type="number" inputmode="numeric" formControlName="heightCm" /><span class="box__unit">cm</span></div>
-          <p class="field__error" *ngIf="showError(form.controls.heightCm)">Enter a height between 120 and 230 cm.</p>
-        </div>
-        <div class="field" *ngIf="isImperial">
-          <label class="field__label" for="height-ft">Height</label>
-          <div class="pair">
-            <div class="box"><input id="height-ft" type="number" inputmode="numeric" formControlName="heightFt" aria-label="Feet" /><span class="box__unit">ft</span></div>
-            <div class="box"><input id="height-in" type="number" inputmode="numeric" formControlName="heightIn" aria-label="Inches" /><span class="box__unit">in</span></div>
+          <span class="field__label" id="units-label">Units</span>
+          <div class="seg" role="radiogroup" aria-labelledby="units-label">
+            <label *ngFor="let u of unitOptions"
+              ><input
+                type="radio"
+                formControlName="units"
+                [value]="u.value"
+              /><span>{{ u.label }}</span></label
+            >
           </div>
-          <p class="field__error" *ngIf="showError(form.controls.heightFt) || showError(form.controls.heightIn)">Enter 4 to 7 feet and 0 to 11 inches.</p>
-        </div>
-
-        <!-- Weight -->
-        <div class="field" *ngIf="!isImperial">
-          <label class="field__label" for="weight">Weight</label>
-          <div class="box"><input id="weight" type="number" inputmode="decimal" step="0.1" formControlName="weightKg" /><span class="box__unit">kg</span></div>
-          <p class="field__error" *ngIf="showError(form.controls.weightKg)">Enter a weight between 35 and 250 kg.</p>
-        </div>
-        <div class="field" *ngIf="isImperial">
-          <label class="field__label" for="weight-lb">Weight</label>
-          <div class="box"><input id="weight-lb" type="number" inputmode="decimal" step="0.1" formControlName="weightLb" /><span class="box__unit">lb</span></div>
-          <p class="field__error" *ngIf="showError(form.controls.weightLb)">Enter a weight between 77 and 550 lb.</p>
-        </div>
-      </div>
-    </fieldset>
-
-    <!-- 2. Daily life -->
-    <fieldset class="card">
-      <legend class="step"><span class="step__num">2</span>Your day, outside workouts</legend>
-      <p class="card__intro">Don't count your training here, that comes next. Check your step count in your phone's health app if you can.</p>
-      <div class="choices">
-        <label class="choice" *ngFor="let option of dailyOptions">
-          <input type="radio" formControlName="dailyActivity" [value]="option.value" />
-          <span class="choice__body">
-            <span class="choice__title">{{ option.title }}</span>
-            <span class="choice__text">{{ option.text }}</span>
-          </span>
-        </label>
-      </div>
-    </fieldset>
-
-    <!-- 3. Workouts -->
-    <fieldset class="card">
-      <legend class="step"><span class="step__num">3</span>Your workouts</legend>
-      <p class="card__intro">
-        Add each kind of workout you do in a typical week. No workouts? Skip this step.
-      </p>
-
-      <div formArrayName="workouts">
-        <div class="workout" *ngFor="let workout of workouts.controls; let i = index" [formGroupName]="i">
-          <div class="field">
-            <label class="field__label" [for]="'type-' + i">Type</label>
-            <select class="select" [id]="'type-' + i" formControlName="type">
-              <option *ngFor="let t of workoutTypes" [value]="t.value">{{ t.label }}</option>
-            </select>
-          </div>
-          <div class="field">
-            <label class="field__label" [for]="'intensity-' + i">Intensity</label>
-            <select class="select" [id]="'intensity-' + i" formControlName="intensity">
-              <option *ngFor="let n of intensities" [value]="n.value">{{ n.label }}</option>
-            </select>
-          </div>
-          <div class="field">
-            <label class="field__label" [for]="'sessions-' + i">Per week</label>
-            <div class="box"><input [id]="'sessions-' + i" type="number" inputmode="numeric" formControlName="sessionsPerWeek" /><span class="box__unit">×</span></div>
-          </div>
-          <div class="field">
-            <label class="field__label" [for]="'minutes-' + i">Duration</label>
-            <div class="box"><input [id]="'minutes-' + i" type="number" inputmode="numeric" formControlName="minutes" /><span class="box__unit">min</span></div>
-          </div>
-          <button type="button" class="workout__remove" (click)="removeWorkout(i)" [attr.aria-label]="'Remove workout ' + (i + 1)">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-          </button>
-          <p class="field__error workout__error" *ngIf="workout.invalid && workout.touched">
-            Use 1 to 14 sessions a week and 10 to 240 minutes per session.
+          <p class="field__hint">
+            {{
+              isImperial
+                ? "Pounds, feet and inches."
+                : "Kilograms and centimetres."
+            }}
           </p>
         </div>
-      </div>
 
-      <button type="button" class="add" (click)="addWorkout()" [disabled]="!canAddWorkout">+ Add a workout</button>
+        <div class="field field--spaced">
+          <span class="field__label" id="sex-label">Sex</span>
+          <div class="seg" role="radiogroup" aria-labelledby="sex-label">
+            <label
+              ><input type="radio" formControlName="sex" value="male" /><span
+                >Male</span
+              ></label
+            >
+            <label
+              ><input type="radio" formControlName="sex" value="female" /><span
+                >Female</span
+              ></label
+            >
+          </div>
+          <p class="field__hint">
+            Used in the formula for resting energy (Mifflin-St Jeor).
+          </p>
+        </div>
 
-      <p class="field__hint">
-        Easy: you can chat comfortably. Moderate: you can speak in short sentences. Hard: talking is difficult.
-        For strength and bodyweight training, think light weights or easy exercises with long rests (easy) up to heavy sets or fast, high-intensity circuits with short rests (hard).
-      </p>
-    </fieldset>
+        <div class="fields">
+          <div class="field">
+            <label class="field__label" for="age">Age</label>
+            <div class="box">
+              <input
+                id="age"
+                type="number"
+                inputmode="numeric"
+                formControlName="age"
+              /><span class="box__unit">years</span>
+            </div>
+            <p class="field__error" *ngIf="showError(form.controls.age)">
+              Enter an age between 18 and 99.
+            </p>
+          </div>
 
-    <!-- 4. Goal -->
-    <fieldset class="card">
-      <legend class="step"><span class="step__num">4</span>Your goal</legend>
-      <div class="seg seg--wide" role="radiogroup" aria-label="Goal">
-        <label *ngFor="let g of goals"><input type="radio" formControlName="goal" [value]="g.value" /><span>{{ g.label }}</span></label>
-      </div>
-      <p class="field__hint">
-        Gain weight uses a small surplus, so you gain slowly. If you train with weights, a slow gain keeps
-        the extra fat to a minimum and most of it can be muscle.
-      </p>
-    </fieldset>
+          <!-- Height -->
+          <div class="field" *ngIf="!isImperial">
+            <label class="field__label" for="height">Height</label>
+            <div class="box">
+              <input
+                id="height"
+                type="number"
+                inputmode="numeric"
+                formControlName="heightCm"
+              /><span class="box__unit">cm</span>
+            </div>
+            <p class="field__error" *ngIf="showError(form.controls.heightCm)">
+              Enter a height between 120 and 230 cm.
+            </p>
+          </div>
+          <div class="field" *ngIf="isImperial">
+            <label class="field__label" for="height-ft">Height</label>
+            <div class="pair">
+              <div class="box">
+                <input
+                  id="height-ft"
+                  type="number"
+                  inputmode="numeric"
+                  formControlName="heightFt"
+                  aria-label="Feet"
+                /><span class="box__unit">ft</span>
+              </div>
+              <div class="box">
+                <input
+                  id="height-in"
+                  type="number"
+                  inputmode="numeric"
+                  formControlName="heightIn"
+                  aria-label="Inches"
+                /><span class="box__unit">in</span>
+              </div>
+            </div>
+            <p
+              class="field__error"
+              *ngIf="
+                showError(form.controls.heightFt) ||
+                showError(form.controls.heightIn)
+              "
+            >
+              Enter 4 to 7 feet and 0 to 11 inches.
+            </p>
+          </div>
+
+          <!-- Weight -->
+          <div class="field" *ngIf="!isImperial">
+            <label class="field__label" for="weight">Weight</label>
+            <div class="box">
+              <input
+                id="weight"
+                type="number"
+                inputmode="decimal"
+                step="0.1"
+                formControlName="weightKg"
+              /><span class="box__unit">kg</span>
+            </div>
+            <p class="field__error" *ngIf="showError(form.controls.weightKg)">
+              Enter a weight between 35 and 250 kg.
+            </p>
+          </div>
+          <div class="field" *ngIf="isImperial">
+            <label class="field__label" for="weight-lb">Weight</label>
+            <div class="box">
+              <input
+                id="weight-lb"
+                type="number"
+                inputmode="decimal"
+                step="0.1"
+                formControlName="weightLb"
+              /><span class="box__unit">lb</span>
+            </div>
+            <p class="field__error" *ngIf="showError(form.controls.weightLb)">
+              Enter a weight between 77 and 550 lb.
+            </p>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 2. Daily life -->
+      <fieldset class="card">
+        <legend class="step">
+          <span class="step__num">2</span>Your day, outside workouts
+        </legend>
+        <p class="card__intro">
+          Don't count your training here, that comes next. Check your step count
+          in your phone's health app if you can.
+        </p>
+        <div class="choices">
+          <label class="choice" *ngFor="let option of dailyOptions">
+            <input
+              type="radio"
+              formControlName="dailyActivity"
+              [value]="option.value"
+            />
+            <span class="choice__body">
+              <span class="choice__title">{{ option.title }}</span>
+              <span class="choice__text">{{ option.text }}</span>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- 3. Workouts -->
+      <fieldset class="card">
+        <legend class="step">
+          <span class="step__num">3</span>Your workouts
+        </legend>
+        <p class="card__intro">
+          Add each kind of workout you do in a typical week. No workouts? Skip
+          this step.
+        </p>
+
+        <div formArrayName="workouts">
+          <div
+            class="workout"
+            *ngFor="let workout of workouts.controls; let i = index"
+            [formGroupName]="i"
+          >
+            <div class="field">
+              <label class="field__label" [for]="'type-' + i">Type</label>
+              <select class="select" [id]="'type-' + i" formControlName="type">
+                <option *ngFor="let t of workoutTypes" [value]="t.value">
+                  {{ t.label }}
+                </option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" [for]="'intensity-' + i"
+                >Intensity</label
+              >
+              <select
+                class="select"
+                [id]="'intensity-' + i"
+                formControlName="intensity"
+              >
+                <option *ngFor="let n of intensities" [value]="n.value">
+                  {{ n.label }}
+                </option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" [for]="'sessions-' + i"
+                >Per week</label
+              >
+              <div class="box">
+                <input
+                  [id]="'sessions-' + i"
+                  type="number"
+                  inputmode="numeric"
+                  formControlName="sessionsPerWeek"
+                /><span class="box__unit">×</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" [for]="'minutes-' + i"
+                >Duration</label
+              >
+              <div class="box">
+                <input
+                  [id]="'minutes-' + i"
+                  type="number"
+                  inputmode="numeric"
+                  formControlName="minutes"
+                /><span class="box__unit">min</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="workout__remove"
+              (click)="removeWorkout(i)"
+              [attr.aria-label]="'Remove workout ' + (i + 1)"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+            <p
+              class="field__error workout__error"
+              *ngIf="workout.invalid && workout.touched"
+            >
+              Use 1 to 14 sessions a week and 10 to 240 minutes per session.
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="add"
+          (click)="addWorkout()"
+          [disabled]="!canAddWorkout"
+        >
+          + Add a workout
+        </button>
+
+        <p class="field__hint">
+          Easy: you can chat comfortably. Moderate: you can speak in short
+          sentences. Hard: talking is difficult. For strength and bodyweight
+          training, think light weights or easy exercises with long rests (easy)
+          up to heavy sets or fast, high-intensity circuits with short rests
+          (hard).
+        </p>
+      </fieldset>
+
+      <!-- 4. Goal -->
+      <fieldset class="card">
+        <legend class="step"><span class="step__num">4</span>Your goal</legend>
+        <div class="seg seg--wide" role="radiogroup" aria-label="Goal">
+          <label *ngFor="let g of goals"
+            ><input
+              type="radio"
+              formControlName="goal"
+              [value]="g.value"
+            /><span>{{ g.label }}</span></label
+          >
+        </div>
+        <p class="field__hint">
+          Gain weight uses a small surplus, so you gain slowly. If you train
+          with weights, a slow gain keeps the extra fat to a minimum and most of
+          it can be muscle.
+        </p>
+      </fieldset>
     </ng-container>
 
     <!-- Last step of both paths: macro focus -->
     <fieldset class="card">
-      <legend class="step"><span class="step__num">{{ focusStep }}</span>Your macro focus</legend>
+      <legend class="step">
+        <span class="step__num">{{ focusStep }}</span
+        >Your macro focus
+      </legend>
       <div class="choices">
         <label class="choice" *ngFor="let option of styleOptions">
           <input type="radio" formControlName="style" [value]="option.value" />
@@ -190,32 +412,59 @@
 
   <aside class="calc__aside">
     <section class="result" aria-live="polite" aria-labelledby="result-title">
-      <h2 class="result__title" id="result-title">{{ isKnown ? 'Your daily macros' : 'Your daily target' }}</h2>
+      <h2 class="result__title" id="result-title">
+        {{ isKnown ? "Your daily macros" : "Your daily target" }}
+      </h2>
 
       <ng-container *ngIf="macroCalories !== null || result; else empty">
         <!-- Calories (only when they were worked out here) -->
         <ng-container *ngIf="result">
-          <div class="result__number">{{ result.target | number: '1.0-0' }}<span> kcal</span></div>
+          <div class="result__number">
+            {{ result.target | number: "1.0-0" }}<span> kcal</span>
+          </div>
           <p class="result__goal">{{ goalText }}</p>
 
           <p class="result__warning" *ngIf="result.floorApplied">
-            Your target is held at {{ result.floor | number: '1.0-0' }} kcal. Going lower isn't advisable without
-            guidance from a doctor or dietitian.
+            Your target is held at {{ result.floor | number: "1.0-0" }} kcal.
+            Going lower isn't advisable without guidance from a doctor or
+            dietitian.
           </p>
 
           <dl class="result__rows">
-            <div><dt>Resting energy</dt><dd>{{ result.bmr | number: '1.0-0' }}</dd></div>
-            <div><dt>Daily life</dt><dd>+ {{ result.dailyLife | number: '1.0-0' }}</dd></div>
-            <div><dt>Workouts (daily average)</dt><dd>+ {{ result.workouts | number: '1.0-0' }}</dd></div>
-            <div class="result__total"><dt>Maintenance</dt><dd>{{ result.maintenance | number: '1.0-0' }}</dd></div>
+            <div>
+              <dt>Resting energy</dt>
+              <dd>{{ result.bmr | number: "1.0-0" }}</dd>
+            </div>
+            <div>
+              <dt>Daily life</dt>
+              <dd>+ {{ result.dailyLife | number: "1.0-0" }}</dd>
+            </div>
+            <div>
+              <dt>Workouts (daily average)</dt>
+              <dd>+ {{ result.workouts | number: "1.0-0" }}</dd>
+            </div>
+            <div class="result__total">
+              <dt>Maintenance</dt>
+              <dd>{{ result.maintenance | number: "1.0-0" }}</dd>
+            </div>
             <div *ngIf="result.goalChange !== 0">
               <dt>Goal adjustment</dt>
-              <dd>{{ result.goalChange > 0 ? '+' : '−' }} {{ (result.goalChange < 0 ? -result.goalChange : result.goalChange) | number: '1.0-0' }}</dd>
+              <dd>
+                {{ result.goalChange > 0 ? "+" : "−" }}
+                {{
+                  (result.goalChange < 0
+                    ? -result.goalChange
+                    : result.goalChange
+                  ) | number: "1.0-0"
+                }}
+              </dd>
             </div>
           </dl>
         </ng-container>
 
-        <p class="result__goal" *ngIf="!result">Based on {{ macroCalories | number: '1.0-0' }} kcal a day.</p>
+        <p class="result__goal" *ngIf="!result">
+          Based on {{ macroCalories | number: "1.0-0" }} kcal a day.
+        </p>
 
         <!-- Macros -->
         <div class="macros-block" [class.macros-block--first]="!result">
@@ -225,63 +474,110 @@
             <div
               class="share"
               role="img"
-              [attr.aria-label]="'Protein ' + macros.proteinPct + ' percent, carbs ' + macros.carbsPct + ' percent, fat ' + macros.fatPct + ' percent of your calories'"
+              [attr.aria-label]="
+                'Protein ' +
+                macros.proteinPct +
+                ' percent, carbs ' +
+                macros.carbsPct +
+                ' percent, fat ' +
+                macros.fatPct +
+                ' percent of your calories'
+              "
             >
-              <span class="share__part share__part--protein" [style.width.%]="macros.proteinPct"></span>
-              <span class="share__part share__part--carbs" [style.width.%]="macros.carbsPct"></span>
-              <span class="share__part share__part--fat" [style.width.%]="macros.fatPct"></span>
+              <span
+                class="share__part share__part--protein"
+                [style.width.%]="macros.proteinPct"
+              ></span>
+              <span
+                class="share__part share__part--carbs"
+                [style.width.%]="macros.carbsPct"
+              ></span>
+              <span
+                class="share__part share__part--fat"
+                [style.width.%]="macros.fatPct"
+              ></span>
             </div>
 
             <ul class="macros">
               <li class="macro-tile macro-tile--protein">
                 <div class="macro-tile__info">
                   <div class="macro-tile__name">Protein</div>
-                  <div class="macro-tile__meta">{{ macros.proteinKcal | number: '1.0-0' }} kcal · {{ macros.proteinPct }}%</div>
-                  <div class="macro-tile__meta">{{ macros.proteinPerKg | number: '1.1-1' }} g per kg</div>
+                  <div class="macro-tile__meta">
+                    {{ macros.proteinKcal | number: "1.0-0" }} kcal ·
+                    {{ macros.proteinPct }}%
+                  </div>
+                  <div class="macro-tile__meta">
+                    {{ macros.proteinPerKg | number: "1.1-1" }} g per kg
+                  </div>
                 </div>
-                <div class="macro-tile__grams">{{ macros.proteinG }}<span> g</span></div>
+                <div class="macro-tile__grams">
+                  {{ macros.proteinG }}<span> g</span>
+                </div>
               </li>
               <li class="macro-tile macro-tile--carbs">
                 <div class="macro-tile__info">
                   <div class="macro-tile__name">Carbs</div>
-                  <div class="macro-tile__meta">{{ macros.carbsKcal | number: '1.0-0' }} kcal · {{ macros.carbsPct }}%</div>
-                  <div class="macro-tile__meta">{{ macros.carbsPerKg | number: '1.1-1' }} g per kg</div>
+                  <div class="macro-tile__meta">
+                    {{ macros.carbsKcal | number: "1.0-0" }} kcal ·
+                    {{ macros.carbsPct }}%
+                  </div>
+                  <div class="macro-tile__meta">
+                    {{ macros.carbsPerKg | number: "1.1-1" }} g per kg
+                  </div>
                 </div>
-                <div class="macro-tile__grams">{{ macros.carbsG }}<span> g</span></div>
+                <div class="macro-tile__grams">
+                  {{ macros.carbsG }}<span> g</span>
+                </div>
               </li>
               <li class="macro-tile macro-tile--fat">
                 <div class="macro-tile__info">
                   <div class="macro-tile__name">Fat</div>
-                  <div class="macro-tile__meta">{{ macros.fatKcal | number: '1.0-0' }} kcal · {{ macros.fatPct }}%</div>
-                  <div class="macro-tile__meta">{{ macros.fatPerKg | number: '1.1-1' }} g per kg</div>
+                  <div class="macro-tile__meta">
+                    {{ macros.fatKcal | number: "1.0-0" }} kcal ·
+                    {{ macros.fatPct }}%
+                  </div>
+                  <div class="macro-tile__meta">
+                    {{ macros.fatPerKg | number: "1.1-1" }} g per kg
+                  </div>
                 </div>
-                <div class="macro-tile__grams">{{ macros.fatG }}<span> g</span></div>
+                <div class="macro-tile__grams">
+                  {{ macros.fatG }}<span> g</span>
+                </div>
               </li>
             </ul>
 
-            <p class="result__why"><strong>About your protein.</strong> {{ proteinNote }}</p>
+            <p class="result__why">
+              <strong>About your protein.</strong> {{ proteinNote }}
+            </p>
 
             <p class="result__warning" *ngIf="macros.carbsLow">
-              Your carbs are on the low side for hard training. If you run or lift a lot, consider more calories or the
-              Endurance focus.
+              Your carbs are on the low side for hard training. If you run or
+              lift a lot, consider more calories or the Endurance focus.
             </p>
           </ng-container>
 
           <p class="result__warning" *ngIf="tooFewCalories">
-            At this weight, protein and fat already use up all of these calories. Raise your calories or check your weight.
+            At this weight, protein and fat already use up all of these
+            calories. Raise your calories or check your weight.
           </p>
         </div>
       </ng-container>
 
       <ng-template #empty>
-        <p class="result__empty">Fill in the steps and your result shows up here.</p>
+        <p class="result__empty">
+          Fill in the steps and your result shows up here.
+        </p>
       </ng-template>
     </section>
 
     <p class="calc__note">
-      This is an estimate, usually within 10 to 15%. Treat it as a starting point: eat this amount for 2 to 3 weeks,
-      watch your weight trend, and adjust by 100 to 150 kcal if needed. It is not
-      medical advice. If you have a medical condition, ask a doctor or dietitian.
+      This is an estimate, usually within 10 to 15%. Treat it as a starting
+      point: eat this amount for 2 to 3 weeks, watch your weight trend, and
+      adjust by 100 to 150 kcal if needed.
+    </p>
+    <p class="calc__note">
+      This is not medical advice. If you have a heath condition, ask a doctor
+      or dietitian.
     </p>
   </aside>
 </div>
