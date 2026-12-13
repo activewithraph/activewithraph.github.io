@@ -1,4 +1,4 @@
-/** Unit conversions. The calculator maths in calorie.logic.ts always works in cm and kg. */
+/** Unit conversions. The calculator maths in kcal.logic.ts always works in cm and kg. */
 
 export type UnitSystem = 'metric' | 'imperial';
 

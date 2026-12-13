@@ -14,7 +14,7 @@ It describes the code as it was first written; if you change the code, update th
 | `tools-bmi.component.*` (in `tools-pages/`) | The page at `/tools/bmi`. |
 | `hub-bmi-card.snippet.html` | The card to paste into the Tools overview. |
 
-It reuses `units.ts` from `calorie-calculator/`, and the same units setting (`activewithraph.units`).
+It reuses `units.ts` from `kcal-calculator/`, and the same units setting (`activewithraph.units`).
 
 ## The calculation
 

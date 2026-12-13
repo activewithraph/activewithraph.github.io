@@ -4,21 +4,21 @@ import { Router } from "@angular/router";
 import { RouterTestingModule } from "@angular/router/testing";
 import { StartNumbersComponent } from "../start-numbers/start-numbers.component";
 import { ToolsComponent } from "../tools/tools.component";
-import { ToolsCaloriesComponent } from "./tools-calories.component";
+import { ToolsKcalComponent } from "./tools-kcal.component";
 
 @Component({ template: "<router-outlet></router-outlet>" })
 class TestHostComponent {}
 
-describe("Calories calculator navigation", () => {
+describe("Kcal calculator navigation", () => {
   let router: Router;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [TestHostComponent, StartNumbersComponent, ToolsComponent, ToolsCaloriesComponent],
+      declarations: [TestHostComponent, StartNumbersComponent, ToolsComponent, ToolsKcalComponent],
       imports: [RouterTestingModule.withRoutes([
         { path: "start/numbers", component: StartNumbersComponent },
         { path: "tools", component: ToolsComponent },
-        { path: "tools/calories", component: ToolsCaloriesComponent },
+        { path: "tools/kcal", component: ToolsKcalComponent },
       ])],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
@@ -31,11 +31,11 @@ describe("Calories calculator navigation", () => {
     tick();
     fixture.detectChanges();
 
-    fixture.nativeElement.querySelector('a[href^="/tools/calories"]').click();
+    fixture.nativeElement.querySelector('a[href^="/tools/kcal"]').click();
     tick();
     fixture.detectChanges();
 
-    expect(router.url).toBe("/tools/calories?from=numbers");
+    expect(router.url).toBe("/tools/kcal?from=numbers");
     const back = fixture.nativeElement.querySelector(".back a") as HTMLAnchorElement;
     expect(back.textContent).toContain("Back to know what you eat");
     back.click();
@@ -49,7 +49,7 @@ describe("Calories calculator navigation", () => {
     tick();
     fixture.detectChanges();
 
-    fixture.nativeElement.querySelector('a[href="/tools/calories"]').click();
+    fixture.nativeElement.querySelector('a[href="/tools/kcal"]').click();
     tick();
     fixture.detectChanges();
 
@@ -62,7 +62,7 @@ describe("Calories calculator navigation", () => {
 
   it("defaults to tools for direct links and unrecognized origins", fakeAsync(() => {
     const fixture = TestBed.createComponent(TestHostComponent);
-    for (const url of ["/tools/calories", "/tools/calories?from=elsewhere"]) {
+    for (const url of ["/tools/kcal", "/tools/kcal?from=elsewhere"]) {
       router.navigateByUrl(url);
       tick();
       fixture.detectChanges();

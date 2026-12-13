@@ -10,7 +10,7 @@ import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { BlogPostComponent } from "./components/blog/blog-post/blog-post.component";
 import { BlogComponent } from "./components/blog/blog.component";
-import { CalorieCalculatorComponent } from "./components/calorie-calculator/calorie-calculator.component";
+import { KcalCalculatorComponent } from "./components/kcal-calculator/kcal-calculator.component";
 import { TrainComponent } from "./components/train/train.component";
 import { FooterComponent } from "./components/footer/footer.component";
 import { HomeComponent } from "./components/home/home.component";
@@ -20,7 +20,7 @@ import { SocialMediaLinkComponent } from "./components/social-media-links/social
 import { StoryComponent } from "./components/story/story.component";
 import { NutritionComponent } from "./components/nutrition/nutrition.component";
 import { ToolsComponent } from "./components/tools/tools.component";
-import { ToolsCaloriesComponent } from "./components/tools-calories/tools-calories.component";
+import { ToolsKcalComponent } from "./components/tools-kcal/tools-kcal.component";
 import { ToolsBmiComponent } from "./components/tools-bmi/tools-bmi.component";
 import { BmiCalculatorComponent } from "./components/bmi-calculator/bmi-calculator.component";
 import { HoldingBackComponent } from "./components/holding-back/holding-back.component";
@@ -36,7 +36,7 @@ import { StartLiftingComponent } from "./components/start-lifting/start-lifting.
     TrainComponent,
     NutritionComponent,
     ToolsComponent,
-    ToolsCaloriesComponent,
+    ToolsKcalComponent,
     MenuComponent,
     FooterComponent,
     SocialMediaLinkComponent,
@@ -54,7 +54,7 @@ import { StartLiftingComponent } from "./components/start-lifting/start-lifting.
     HttpClientModule,
     AppRoutingModule,
     NgbModule,
-    CalorieCalculatorComponent,
+    KcalCalculatorComponent,
     HeartRateCalculatorComponent,
     BmiCalculatorComponent,
     MarkdownModule.forRoot({ loader: HttpClient }),

@@ -1,6 +1,6 @@
 /**
  * BMI maths. Plain TypeScript, no Angular. Always works in kg and cm;
- * the component converts from pounds, feet and inches first (see ../calorie-calculator/units.ts).
+ * the component converts from pounds, feet and inches first (see ../kcal-calculator/units.ts).
  */
 
 export type BmiCategory = 'underweight' | 'normal' | 'overweight' | 'obese';

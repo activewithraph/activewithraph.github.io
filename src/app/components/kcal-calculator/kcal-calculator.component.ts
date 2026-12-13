@@ -12,7 +12,7 @@ import {
   Workout,
   WorkoutType,
   calculateCalories,
-} from './calorie.logic';
+} from './kcal.logic';
 import { EatingStyle, MacroResult, calculateMacros } from './macros.logic';
 import { UnitSystem, cmToFeetInches, feetInchesToCm, kgToLb, lbToKg, round1 } from './units';
 
@@ -29,13 +29,13 @@ type WorkoutGroup = FormGroup<{
 const UNITS_STORAGE_KEY = 'activewithraph.units';
 
 @Component({
-  selector: 'app-calorie-calculator',
+  selector: 'app-kcal-calculator',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './calorie-calculator.component.html',
-  styleUrls: ['./calorie-calculator.component.scss'],
+  templateUrl: './kcal-calculator.component.html',
+  styleUrls: ['./kcal-calculator.component.scss'],
 })
-export class CalorieCalculatorComponent implements OnDestroy {
+export class KcalCalculatorComponent implements OnDestroy {
   readonly maxWorkouts = 6;
 
   readonly unitOptions: { value: UnitSystem; label: string }[] = [

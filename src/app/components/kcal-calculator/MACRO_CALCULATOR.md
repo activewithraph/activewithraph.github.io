@@ -7,12 +7,12 @@ and how to ask for changes. It describes the code as it was first written; if yo
 
 | File | What it does |
 | --- | --- |
-| `calorie.logic.ts` | All the maths and constants. Plain TypeScript, no Angular. **Change numbers here.** |
+| `kcal.logic.ts` | All the maths and constants. Plain TypeScript, no Angular. **Change numbers here.** |
 | `units.ts` | Metric/imperial conversions (lb, kg, ft/in, cm). |
-| `calorie-calculator.component.ts` | The form (reactive forms), validation limits, unit switching, live result. |
-| `calorie-calculator.component.html` | The layout: 4 step cards and the result card. All visible text is here. |
-| `calorie-calculator.component.css` | Styling (uses the variables from `colors.css`). |
-| `tools-calories.component.*` | The page at `/tools/calories` that hosts `<app-calorie-calculator>`. |
+| `kcal-calculator.component.ts` | The form (reactive forms), validation limits, unit switching, live result. |
+| `kcal-calculator.component.html` | The layout: 4 step cards and the result card. All visible text is here. |
+| `kcal-calculator.component.css` | Styling (uses the variables from `colors.css`). |
+| `tools-kcal.component.*` | The page at `/tools/kcal` that hosts `<app-kcal-calculator>`. |
 
 ## Kcal and macros in one tool
 
@@ -21,15 +21,15 @@ The macro calculator is now part of this component. At the top the visitor choos
 - **Work out my kcal** (default): steps 1 to 4 below, then the macro focus as step 5.
 - **I know my kcal**: one card with units, kcal (1,000 to 6,000) and weight, then the macro focus as step 2.
 
-The result card shows the calorie target and its breakdown first, then the macros under it (share bar, one row each for
-protein, carbs and fat, and a line about the protein). In the second path it shows only the macros, based on the calories typed.
+The result card shows the kcal target and its breakdown first, then the macros under it (share bar, one row each for
+protein, carbs and fat, and a line about the protein). In the second path it shows only the macros, based on the kcal typed.
 
-How it works in the code (`calorie-calculator.component.ts`):
+How it works in the code (`kcal-calculator.component.ts`):
 
 - `mode` (`'calculate'` or `'known'`), `knownCalories` and `style` (macro focus) are extra form controls.
 - `syncEnabled()` enables only the controls that belong to the chosen mode and unit system. Disabled controls are
   ignored by validation, so hidden fields never block the result. Change which fields belong to which mode here.
-- `update()` calculates the calories (calculate mode), then the macros from those calories and the weight.
+- `update()` calculates the kcal (calculate mode), then the macros from those kcal and the weight.
 - The macro maths is unchanged and lives in `macros.logic.ts` (same folder). How it works and the sources are in
   `MACRO_CALCULATOR.md` (same folder). 
 - The old standalone macro calculator component and page are gone.
@@ -141,7 +141,7 @@ For "lose weight" the target would be 2,640 x 0.85 = 2,244 -> 2,240; for "gain w
 
 The visitor can switch between Metric (kg, cm) and Imperial (lb, ft and in) at the top of step 1.
 The calculation itself always runs in kg and cm: for imperial, the component converts first with the functions
-in `units.ts`, then calls `calculateCalories()`. `calorie.logic.ts` knows nothing about units.
+in `units.ts`, then calls `calculateCalories()`. `kcal.logic.ts` knows nothing about units.
 
 - Height and weight exist as separate form fields per system (`heightCm`/`weightKg` and `heightFt`/`heightIn`/`weightLb`).
   Only the fields of the active system are enabled; disabled fields are ignored by validation.
@@ -165,28 +165,28 @@ in `units.ts`, then calls `calculateCalories()`. `calorie.logic.ts` knows nothin
 
 Say which part you want changed and give the new value or rule. Examples:
 
-- "In `calorie.logic.ts`, change the lose-weight factor from 0.85 to 0.80."
+- "In `kcal.logic.ts`, change the lose-weight factor from 0.85 to 0.80."
 - "Add swimming as a workout type with MET easy 5.8, moderate 8.3, hard 9.8."
-  (Needs: the `WorkoutType` type and `MET` in `calorie.logic.ts`, and the `workoutTypes` list in the component.)
+  (Needs: the `WorkoutType` type and `MET` in `kcal.logic.ts`, and the `workoutTypes` list in the component.)
 - "Add a 4th daily-life option, 'Very active job', factor 1.6."
   (Needs: `DailyActivity` type and `DAILY_ACTIVITY_FACTOR` in the logic, and `dailyOptions` in the component.)
 - "Use the Katch-McArdle formula when the user enters their body fat percentage."
-- "Show protein, carbs and fat targets under the calories."
+- "Show protein, carbs and fat targets under the kcal."
 - "Add stones and pounds for UK visitors."
 
 Where things live:
 
-- A number or formula: `calorie.logic.ts`.
-- A label, hint or message: `calorie-calculator.component.html`.
-- A field limit or list of options: `calorie-calculator.component.ts`.
-- The look: `calorie-calculator.component.css`.
+- A number or formula: `kcal.logic.ts`.
+- A label, hint or message: `kcal-calculator.component.html`.
+- A field limit or list of options: `kcal-calculator.component.ts`.
+- The look: `kcal-calculator.component.css`.
 
 Useful to include when you ask: the file name, the old and new value, and the example you expect
 (for instance "man, 80 kg, 180 cm, 30 years should now give about 2,300 kcal").
 
 ## Checking the maths
 
-`calorie.logic.ts` has no Angular dependencies, so it can be tested on its own. Checks done when it was written:
+`kcal.logic.ts` has no Angular dependencies, so it can be tested on its own. Checks done when it was written:
 
 - BMR for a 30-year-old man (80 kg, 180 cm) = 1,780 and for a 30-year-old woman (60 kg, 165 cm) = 1,320.25.
 - The worked example above (workouts = 280, maintenance = 2,640).

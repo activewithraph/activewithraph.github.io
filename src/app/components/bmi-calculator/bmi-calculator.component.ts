@@ -9,7 +9,7 @@ import {
   kgToLb,
   lbToKg,
   round1,
-} from '../calorie-calculator/units';
+} from '../kcal-calculator/units';
 import { BmiCategory, BmiResult, calculateBmi } from './bmi.logic';
 
 /** Same key as the other calculators, so the visitor picks metric or imperial only once. */

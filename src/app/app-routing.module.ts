@@ -8,7 +8,7 @@ import { MeComponent } from "./components/me/me.component";
 import { NutritionComponent } from "./components/nutrition/nutrition.component";
 import { ToolsComponent } from "./components/tools/tools.component";
 import { StoryComponent } from "./components/story/story.component";
-import { ToolsCaloriesComponent } from "./components/tools-calories/tools-calories.component";
+import { ToolsKcalComponent } from "./components/tools-kcal/tools-kcal.component";
 import { ToolsHeartRateComponent } from "./components/tools-heart-rate/tools-heart-rate.component";
 import { ToolsBmiComponent } from "./components/tools-bmi/tools-bmi.component";
 import { HoldingBackComponent } from "./components/holding-back/holding-back.component";
@@ -27,7 +27,7 @@ const routes: Routes = [
   { path: "train", component: TrainComponent },
   { path: "nutrition", component: NutritionComponent },
   { path: "tools", component: ToolsComponent },
-  { path: "tools/calories", component: ToolsCaloriesComponent },
+  { path: "tools/kcal", component: ToolsKcalComponent },
   { path: "tools/heart-rate-zones", component: ToolsHeartRateComponent },
   { path: "tools/bmi", component: ToolsBmiComponent },
   { path: "holding-back", component: HoldingBackComponent },
