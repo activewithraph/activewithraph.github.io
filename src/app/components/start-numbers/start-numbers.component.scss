@@ -445,3 +445,22 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* A calm note box: neutral, not a warning */
+.care {
+  margin: 8px 0 0;
+  padding: 18px 22px 6px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-left: 4px solid var(--color-navy, #0f172a);
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.topic .care__title {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-navy, #0f172a);
+}
