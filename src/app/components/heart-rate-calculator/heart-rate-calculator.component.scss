@@ -374,12 +374,10 @@
 .zone--5 { --zone-color: #e5383b; --zone-text: #0f172a; }
 
 .zones__note {
-  margin: 20px 0 0;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  margin: 16px 4px 0;
   font-size: 0.85rem;
   line-height: 1.55;
-  color: #cbd5e1;
+  color: var(--color-text-muted, #64748b);
 }
 
 /* ---------- Smaller screens ---------- */

@@ -1,6 +1,6 @@
 <div class="calc">
   <form class="calc__form" [formGroup]="form" novalidate>
-    <!-- Start: work out calories, or enter them -->
+    <!-- Start: work out kcal, or enter them -->
     <fieldset class="card card--mode">
       <legend class="sr-only">How do you want to start?</legend>
       <div
@@ -18,10 +18,10 @@
       </div>
     </fieldset>
 
-    <!-- Path A: someone who already knows their calories -->
+    <!-- Path A: someone who already knows their kcal -->
     <fieldset class="card" *ngIf="isKnown">
       <legend class="step">
-        <span class="step__num">1</span>Your calories and weight
+        <span class="step__num">1</span>Your kcal and weight
       </legend>
 
       <div class="field">
@@ -43,7 +43,7 @@
 
       <div class="field field--spaced">
         <label class="field__label" for="known-calories"
-          >Calories per day</label
+          >Kcal per day</label
         >
         <div class="box">
           <input
@@ -95,7 +95,7 @@
       </p>
     </fieldset>
 
-    <!-- Path B: work out the calories (steps 1 to 4) -->
+    <!-- Path B: work out the kcal (steps 1 to 4) -->
     <ng-container *ngIf="!isKnown">
       <!-- 1. About you -->
       <fieldset class="card">
@@ -417,7 +417,7 @@
       </h2>
 
       <ng-container *ngIf="macroCalories !== null || result; else empty">
-        <!-- Calories (only when they were worked out here) -->
+        <!-- Kcal (only when they were worked out here) -->
         <ng-container *ngIf="result">
           <div class="result__number">
             {{ result.target | number: "1.0-0" }}<span> kcal</span>
@@ -481,7 +481,7 @@
                 macros.carbsPct +
                 ' percent, fat ' +
                 macros.fatPct +
-                ' percent of your calories'
+                ' percent of your kcal'
               "
             >
               <span
@@ -552,13 +552,13 @@
 
             <p class="result__warning" *ngIf="macros.carbsLow">
               Your carbs are on the low side for hard training. If you run or
-              lift a lot, consider more calories or the Endurance focus.
+              lift a lot, consider more kcal or the Endurance focus.
             </p>
           </ng-container>
 
           <p class="result__warning" *ngIf="tooFewCalories">
             At this weight, protein and fat already use up all of these
-            calories. Raise your calories or check your weight.
+            kcal. Raise your kcal or check your weight.
           </p>
         </div>
       </ng-container>
@@ -576,7 +576,7 @@
       adjust by 100 to 150 kcal if needed.
     </p>
     <p class="calc__note">
-      This is not medical advice. If you have a heath condition, ask a doctor
+      This is not medical advice. If you have a health condition, ask a doctor
       or dietitian.
     </p>
   </aside>

@@ -1,6 +1,6 @@
-# Calories and macros calculator: how it works
+# Kcal and macros calculator: how it works
 
-Daily calorie target for the Tools page. This file explains the calculation, where each part lives in the code,
+Daily kcal target for the Tools page. This file explains the calculation, where each part lives in the code,
 and how to ask for changes. It describes the code as it was first written; if you change the code, update this file.
 
 ## Files
@@ -14,22 +14,22 @@ and how to ask for changes. It describes the code as it was first written; if yo
 | `calorie-calculator.component.css` | Styling (uses the variables from `colors.css`). |
 | `tools-calories.component.*` | The page at `/tools/calories` that hosts `<app-calorie-calculator>`. |
 
-## Calories and macros in one tool
+## Kcal and macros in one tool
 
 The macro calculator is now part of this component. At the top the visitor chooses:
 
-- **Work out my calories** (default): steps 1 to 4 below, then the macro focus as step 5.
-- **I know my calories**: one card with units, calories (1,000 to 6,000) and weight, then the macro focus as step 2.
+- **Work out my kcal** (default): steps 1 to 4 below, then the macro focus as step 5.
+- **I know my kcal**: one card with units, kcal (1,000 to 6,000) and weight, then the macro focus as step 2.
 
-The result card shows the calorie target and its breakdown first, then the macros under it (share bar, one row each for
-protein, carbs and fat, and a line about the protein). In the second path it shows only the macros, based on the calories typed.
+The result card shows the kcal target and its breakdown first, then the macros under it (share bar, one row each for
+protein, carbs and fat, and a line about the protein). In the second path it shows only the macros, based on the kcal typed.
 
 How it works in the code (`calorie-calculator.component.ts`):
 
 - `mode` (`'calculate'` or `'known'`), `knownCalories` and `style` (macro focus) are extra form controls.
 - `syncEnabled()` enables only the controls that belong to the chosen mode and unit system. Disabled controls are
   ignored by validation, so hidden fields never block the result. Change which fields belong to which mode here.
-- `update()` calculates the calories (calculate mode), then the macros from those calories and the weight.
+- `update()` calculates the kcal (calculate mode), then the macros from those kcal and the weight.
 - The macro maths is unchanged and lives in `macros.logic.ts` (same folder). How it works and the sources are in
   `MACRO_CALCULATOR.md` (same folder). 
 - The old standalone macro calculator component and page are gone.
@@ -39,7 +39,7 @@ How it works in the code (`calorie-calculator.component.ts`):
 ```
 1. BMR          = resting energy (Mifflin-St Jeor)
 2. Daily life   = BMR x (daily factor - 1)
-3. Workouts     = average extra calories per day from the workout rows
+3. Workouts     = average extra kcal per day from the workout rows
 4. Maintenance  = BMR + Daily life + Workouts
 5. Target       = Maintenance x goal factor   (with a minimum when losing weight)
 ```
@@ -78,7 +78,7 @@ Code: `DAILY_ACTIVITY_FACTOR`.
 ### 3. Workouts
 
 Each workout row has a type, an intensity, sessions per week and minutes per session.
-The calories burned per session are:
+The kcal burned per session are:
 
 ```
 (MET - 1) x weight(kg) x hours
@@ -191,7 +191,7 @@ Say which part you want changed and give the new value or rule. Examples:
 - "Add a 4th daily-life option, 'Very active job', factor 1.6."
   (Needs: `DailyActivity` type and `DAILY_ACTIVITY_FACTOR` in the logic, and `dailyOptions` in the component.)
 - "Use the Katch-McArdle formula when the user enters their body fat percentage."
-- "Show protein, carbs and fat targets under the calories."
+- "Show protein, carbs and fat targets under the kcal."
 - "Add stones and pounds for UK visitors."
 
 Where things live:
