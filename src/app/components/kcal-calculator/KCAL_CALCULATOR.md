@@ -26,7 +26,7 @@ protein, carbs and fat, and a line about the protein). In the second path it sho
 
 How it works in the code (`kcal-calculator.component.ts`):
 
-- `mode` (`'calculate'` or `'known'`), `knownCalories` and `style` (macro focus) are extra form controls.
+- `mode` (`'calculate'` or `'known'`), `knownKcal` and `style` (macro focus) are extra form controls.
 - `syncEnabled()` enables only the controls that belong to the chosen mode and unit system. Disabled controls are
   ignored by validation, so hidden fields never block the result. Change which fields belong to which mode here.
 - `update()` calculates the kcal (calculate mode), then the macros from those kcal and the weight.
@@ -119,7 +119,7 @@ differs a little for running (8.3 and 9.8 where 2024 has 8.5 and 9.3).
 The effect of these choices is small: for three 60-minute strength sessions a week at 78 kg, using 3.5 instead of 5.0 for
 "moderate" would lower the daily estimate by about 50 kcal, around 2% of maintenance.
 
-Code: `MET`, `workoutCaloriesPerDay()`.
+Code: `MET`, `workoutKcalPerDay()`.
 
 ### 4. Goal and minimum
 
@@ -131,14 +131,14 @@ Code: `MET`, `workoutCaloriesPerDay()`.
 
 These percentages are common starting points, not derived from a formula.
 The goal is labelled "Gain weight" on the page (code name `gain`). It was called "Build muscle" before, but that clashed with
-the "Muscle" macro focus in the next step, so the two are kept apart: the goal sets how many calories, the focus sets the split.
+the "Muscle" macro focus in the next step, so the two are kept apart: the goal sets how many kcal, the focus sets the split.
 
 When the goal is **lose**, the target never goes below a minimum:
 **1,500 kcal for men, 1,200 for women**. If the person's own maintenance is already lower than that,
 the minimum is their maintenance (no deficit). When the minimum is used, the result card shows a warning.
 The minimum does not apply to maintain or gain weight.
 
-Code: `GOAL_FACTOR`, `MIN_CALORIES`, the end of `calculateCalories()`.
+Code: `GOAL_FACTOR`, `MIN_KCAL`, the end of `calculateKcal()`.
 
 ## Worked example
 
@@ -161,7 +161,7 @@ For "lose weight" the target would be 2,630 x 0.85 = 2,235.5 -> 2,240; for "gain
 
 The visitor can switch between Metric (kg, cm) and Imperial (lb, ft and in) at the top of step 1.
 The calculation itself always runs in kg and cm: for imperial, the component converts first with the functions
-in `units.ts`, then calls `calculateCalories()`. `kcal.logic.ts` knows nothing about units.
+in `units.ts`, then calls `calculateKcal()`. `kcal.logic.ts` knows nothing about units.
 
 - Height and weight exist as separate form fields per system (`heightCm`/`weightKg` and `heightFt`/`heightIn`/`weightLb`).
   Only the fields of the active system are enabled; disabled fields are ignored by validation.

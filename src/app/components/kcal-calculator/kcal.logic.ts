@@ -1,5 +1,5 @@
 /**
- * Calorie calculator maths. Plain TypeScript, no Angular imports, so it is easy to test and reuse.
+ * Kcal calculator maths. Plain TypeScript, no Angular imports, so it is easy to test and reuse.
  *
  * Daily target = resting energy (BMR) + daily life + workouts, adjusted for the goal.
  * All numbers are estimates (typically within 10-15%).
@@ -18,7 +18,7 @@ export interface Workout {
   minutes: number;
 }
 
-export interface CalorieInput {
+export interface KcalInput {
   sex: Sex;
   age: number;
   heightCm: number;
@@ -28,7 +28,7 @@ export interface CalorieInput {
   goal: Goal;
 }
 
-export interface CalorieResult {
+export interface KcalResult {
   /** Resting energy: what your body burns doing nothing. */
   bmr: number;
   /** Extra energy for moving around during the day, outside workouts. */
@@ -62,12 +62,12 @@ export const GOAL_FACTOR: Record<Goal, number> = {
 };
 
 /** Lowest target we show when the goal is to lose weight. */
-export const MIN_CALORIES: Record<Sex, number> = {
+export const MIN_KCAL: Record<Sex, number> = {
   male: 1500,
   female: 1200,
 };
 
-/** MET values (gross, from the 2024 Compendium of Physical Activities, see CALORIE_CALCULATOR.md). */
+/** MET values (gross, from the 2024 Compendium of Physical Activities, see KCAL_CALCULATOR.md). */
 export const MET: Record<WorkoutType, Record<Intensity, number>> = {
   strength: { easy: 3.5, moderate: 5, hard: 6 },
   bodyweight: { easy: 3, moderate: 4.5, hard: 6.5 }, // moderate is a middle value
@@ -82,10 +82,10 @@ export function basalMetabolicRate(sex: Sex, age: number, heightCm: number, weig
 }
 
 /**
- * Average extra calories per day from workouts.
+ * Average extra kcal per day from workouts.
  * Uses (MET - 1) because resting energy is already counted in the BMR.
  */
-export function workoutCaloriesPerDay(workouts: Workout[], weightKg: number): number {
+export function workoutKcalPerDay(workouts: Workout[], weightKg: number): number {
   const perWeek = workouts.reduce((sum, w) => {
     const hours = w.minutes / 60;
     return sum + (MET[w.type][w.intensity] - 1) * weightKg * hours * w.sessionsPerWeek;
@@ -95,10 +95,10 @@ export function workoutCaloriesPerDay(workouts: Workout[], weightKg: number): nu
 
 const roundTo10 = (n: number): number => Math.round(n / 10) * 10;
 
-export function calculateCalories(input: CalorieInput): CalorieResult {
+export function calculateKcal(input: KcalInput): KcalResult {
   const bmrRaw = basalMetabolicRate(input.sex, input.age, input.heightCm, input.weightKg);
   const dailyLifeRaw = bmrRaw * (DAILY_ACTIVITY_FACTOR[input.dailyActivity] - 1);
-  const workoutsRaw = workoutCaloriesPerDay(input.workouts, input.weightKg);
+  const workoutsRaw = workoutKcalPerDay(input.workouts, input.weightKg);
 
   // Round the parts to 10 kcal so the breakdown adds up and doesn't suggest false precision.
   const bmr = roundTo10(bmrRaw);
@@ -107,7 +107,7 @@ export function calculateCalories(input: CalorieInput): CalorieResult {
   const maintenance = bmr + dailyLife + workouts;
 
   // Never advise a deficit that ends below the safety minimum (or below maintenance, if that is already lower).
-  const floor = Math.min(maintenance, MIN_CALORIES[input.sex]);
+  const floor = Math.min(maintenance, MIN_KCAL[input.sex]);
   let target = roundTo10(maintenance * GOAL_FACTOR[input.goal]);
   let floorApplied = false;
 

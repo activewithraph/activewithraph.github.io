@@ -3,20 +3,20 @@ import { Component, OnDestroy } from '@angular/core';
 import { AbstractControl, FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import {
-  CalorieInput,
-  CalorieResult,
+  KcalInput,
+  KcalResult,
   DailyActivity,
   Goal,
   Intensity,
   Sex,
   Workout,
   WorkoutType,
-  calculateCalories,
+  calculateKcal,
 } from './kcal.logic';
 import { EatingStyle, MacroResult, calculateMacros } from './macros.logic';
 import { UnitSystem, cmToFeetInches, feetInchesToCm, kgToLb, lbToKg, round1 } from './units';
 
-/** 'calculate': work out calories from body, day and workouts. 'known': the visitor already has a calorie target. */
+/** 'calculate': work out kcal from body, day and workouts. 'known': the visitor already has a kcal target. */
 export type StartMode = 'calculate' | 'known';
 
 type WorkoutGroup = FormGroup<{
@@ -85,7 +85,7 @@ export class KcalCalculatorComponent implements OnDestroy {
    */
   readonly form = new FormGroup({
     mode: new FormControl<StartMode>('calculate', { nonNullable: true }),
-    knownCalories: new FormControl<number | null>(null, [Validators.required, Validators.min(1000), Validators.max(6000)]),
+    knownKcal: new FormControl<number | null>(null, [Validators.required, Validators.min(1000), Validators.max(6000)]),
     style: new FormControl<EatingStyle>('balanced', { nonNullable: true }),
     units: new FormControl<UnitSystem>('metric', { nonNullable: true }),
     sex: new FormControl<Sex | null>(null, Validators.required),
@@ -100,17 +100,17 @@ export class KcalCalculatorComponent implements OnDestroy {
     goal: new FormControl<Goal>('maintain', { nonNullable: true }),
   });
 
-  /** The calorie result. null until every field is filled in correctly, and always null in 'known' mode. */
-  result: CalorieResult | null = null;
+  /** The kcal result. null until every field is filled in correctly, and always null in 'known' mode. */
+  result: KcalResult | null = null;
 
-  /** The macro result. null until valid, or when protein and fat would use up all the calories. */
+  /** The macro result. null until valid, or when protein and fat would use up all the kcal. */
   macros: MacroResult | null = null;
 
-  /** The calories the macros are based on (the calculated target, or what the visitor typed). */
-  macroCalories: number | null = null;
+  /** The kcal the macros are based on (the calculated target, or what the visitor typed). */
+  macroKcal: number | null = null;
 
-  /** True when the form is valid but protein and fat already use up all the calories. */
-  tooFewCalories = false;
+  /** True when the form is valid but protein and fat already use up all the kcal. */
+  tooFewKcal = false;
 
   private readonly subscriptions = new Subscription();
 
@@ -232,8 +232,8 @@ export class KcalCalculatorComponent implements OnDestroy {
   /**
    * Decides which controls take part, from the start mode and the unit system. Disabled controls are
    * ignored by validation, so hidden fields never block the result.
-   *   calculate: everything except the typed-in calories; height and weight of the chosen unit system.
-   *   known:     only calories, weight of the chosen unit system and the macro focus.
+   *   calculate: everything except the typed-in kcal; height and weight of the chosen unit system.
+   *   known:     only kcal, weight of the chosen unit system and the macro focus.
    */
   private syncEnabled(): void {
     const c = this.form.controls;
@@ -249,7 +249,7 @@ export class KcalCalculatorComponent implements OnDestroy {
       }
     };
 
-    set(c.knownCalories, !calculate);
+    set(c.knownKcal, !calculate);
     set(c.sex, calculate);
     set(c.age, calculate);
     set(c.dailyActivity, calculate);
@@ -267,8 +267,8 @@ export class KcalCalculatorComponent implements OnDestroy {
   private update(): void {
     this.result = null;
     this.macros = null;
-    this.macroCalories = null;
-    this.tooFewCalories = false;
+    this.macroKcal = null;
+    this.tooFewKcal = false;
 
     if (!this.form.valid) {
       return;
@@ -277,20 +277,20 @@ export class KcalCalculatorComponent implements OnDestroy {
     const v = this.form.getRawValue();
     const weightKg = v.units === 'imperial' ? lbToKg(v.weightLb as number) : (v.weightKg as number);
 
-    let calories: number;
+    let kcal: number;
     if (v.mode === 'known') {
-      calories = v.knownCalories as number;
+      kcal = v.knownKcal as number;
     } else {
-      this.result = calculateCalories(this.toInput());
-      calories = this.result.target;
+      this.result = calculateKcal(this.toInput());
+      kcal = this.result.target;
     }
-    this.macroCalories = calories;
+    this.macroKcal = kcal;
 
-    this.macros = calculateMacros({ calories, weightKg, style: v.style });
-    this.tooFewCalories = this.macros === null;
+    this.macros = calculateMacros({ kcal: kcal, weightKg, style: v.style });
+    this.tooFewKcal = this.macros === null;
   }
 
-  private toInput(): CalorieInput {
+  private toInput(): KcalInput {
     const v = this.form.getRawValue();
     const imperial = v.units === 'imperial';
     // The form is valid at this point, so the required values are present.

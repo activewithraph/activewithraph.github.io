@@ -11,7 +11,7 @@ export type EatingStyle = 'balanced' | 'endurance' | 'muscle';
 
 export interface MacroInput {
   /** The daily kcal target, for example from the kcal calculator. */
-  calories: number;
+  kcal: number;
   weightKg: number;
   style: EatingStyle;
 }
@@ -34,11 +34,11 @@ export interface MacroResult {
   carbsLow: boolean;
 }
 
-/** Calories per gram. */
+/** Kcal per gram. */
 export const KCAL_PER_G = { protein: 4, carbs: 4, fat: 9 } as const;
 
 /**
- * What each focus changes. The goal (lose, maintain or gain weight) is not asked here: it is already in the calorie
+ * What each focus changes. The goal (lose, maintain or gain weight) is not asked here: it is already in the kcal
  * target, which comes from the kcal calculator.
  * - fatShare: share of the kcal from fat. A lower share leaves more room for carbs.
  * - proteinPerKg: protein in grams per kg of body weight.
@@ -65,10 +65,10 @@ export function calculateMacros(input: MacroInput): MacroResult | null {
   const style = STYLE_SETTINGS[input.style];
   const proteinG = roundTo5(input.weightKg * style.proteinPerKg);
   const fatG = roundTo5(
-    Math.max((input.calories * style.fatShare) / KCAL_PER_G.fat, input.weightKg * MIN_FAT_PER_KG)
+    Math.max((input.kcal * style.fatShare) / KCAL_PER_G.fat, input.weightKg * MIN_FAT_PER_KG)
   );
 
-  const remaining = input.calories - proteinG * KCAL_PER_G.protein - fatG * KCAL_PER_G.fat;
+  const remaining = input.kcal - proteinG * KCAL_PER_G.protein - fatG * KCAL_PER_G.fat;
   const carbsG = roundTo5(remaining / KCAL_PER_G.carbs);
   if (carbsG <= 0) {
     return null;
