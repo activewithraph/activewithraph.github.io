@@ -289,7 +289,7 @@
   color: var(--color-navy, #0f172a);
 }
 
-/* Drawing: days of extra kcal add up to 1 kg of fat */
+/* Drawing: days of extra calories add up to 1 kg of fat */
 .more > .kilo {
   margin: 4px 16px 16px;
   padding: 16px;
@@ -571,4 +571,240 @@
   .pair {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Chart: muscle mass over the years, with and without strength training */
+.trend {
+  margin: 18px 0 20px;
+  padding: 16px 16px 12px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 16px;
+  background: #f8fafc;
+}
+
+.trend__svg {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.trend__gap {
+  fill: var(--color-accent-bright, #ff5a36);
+  opacity: 0.12;
+}
+
+.trend__axis {
+  stroke: #94a3b8;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.trend__ticks text,
+.trend__title {
+  font-size: 13px;
+  fill: var(--color-text-muted, #64748b);
+}
+
+.trend__title {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.trend__line {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.trend__line--down {
+  stroke: var(--color-navy, #0f172a);
+}
+
+.trend__line--up {
+  stroke: var(--color-accent-bright, #ff5a36);
+}
+
+.trend__label {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.trend__label--up {
+  fill: var(--color-accent, #d63a16);
+}
+
+.trend__label--down {
+  fill: var(--color-navy, #0f172a);
+}
+
+.trend__caption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--color-text-muted, #64748b);
+}
+
+/* Week strip: two training days out of seven */
+.week {
+  margin: 18px 0 20px;
+  padding: 16px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 16px;
+  background: #f8fafc;
+}
+
+.week__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week__day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border-radius: 10px;
+  background: #e2e8f0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-muted, #64748b);
+}
+
+.week__day--train {
+  background: var(--color-accent-bright, #ff5a36);
+  color: var(--color-navy, #0f172a);
+  font-weight: 800;
+}
+
+.week__caption {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-text-muted, #64748b);
+}
+
+.week__key {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border-radius: 3px;
+  background: var(--color-accent-bright, #ff5a36);
+}
+
+@media screen and (max-width: 520px) {
+  .week {
+    padding: 12px;
+  }
+
+  .week__days {
+    gap: 4px;
+  }
+
+  .week__day {
+    min-height: 46px;
+    border-radius: 8px;
+    font-size: 0.72rem;
+  }
+}
+
+/* Chart: strength dips after a workout and rises during recovery */
+.rest {
+  margin: 18px 0 20px;
+  padding: 16px 16px 12px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 16px;
+  background: #f8fafc;
+}
+
+.rest__svg {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.rest__zone--workout {
+  fill: var(--color-navy, #0f172a);
+  opacity: 0.18;
+}
+
+.rest__zone--recovery {
+  fill: var(--color-accent-bright, #ff5a36);
+  opacity: 0.12;
+}
+
+.rest__axis {
+  stroke: #94a3b8;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.rest__base {
+  stroke: #94a3b8;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+
+.rest__marker {
+  stroke: var(--color-accent, #d63a16);
+  stroke-width: 1.5;
+}
+
+.rest__line {
+  fill: none;
+  stroke: var(--color-navy, #0f172a);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rest__dot {
+  fill: var(--color-accent-bright, #ff5a36);
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.rest__label {
+  font-size: 15px;
+  font-weight: 800;
+  fill: var(--color-accent, #d63a16);
+}
+
+.rest__label--workout {
+  fill: var(--color-navy, #0f172a);
+}
+
+.rest__label--up {
+  fill: var(--color-navy, #0f172a);
+}
+
+.rest__small,
+.rest__title {
+  font-size: 13px;
+  fill: var(--color-text-muted, #64748b);
+}
+
+.rest__title {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.rest__caption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--color-text-muted, #64748b);
 }
