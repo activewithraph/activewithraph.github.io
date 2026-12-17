@@ -3,7 +3,8 @@
 
 .page-header {
   position: relative;
-  height: 230px;
+  min-height: 230px;          /* was: height: 230px */
+  padding-bottom: 36px;       /* breathing room under the title, also when it wraps */
   background: var(--banner-sky, linear-gradient(#cbd0dc 0%, #b0b6c2 43%, #b0b4c0 73%, #9ca3ae 93%));
 }
 
@@ -17,13 +18,15 @@
 
 .page-header__title {
   margin: 0;
-  padding-top: 8px;
+  padding: 8px 20px 0;        /* side padding so long titles never touch the screen edge */
   text-align: center;
   font-size: clamp(2.2rem, 4vw, 3.2rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.1;           /* was 1: wrapped lines were touching each other */
   text-transform: uppercase;
   letter-spacing: 0.02em;
+  text-wrap: balance;         /* splits two lines evenly, so no lonely last word */
+  overflow-wrap: anywhere;    /* a very long word can't push the page sideways */
   color: var(--color-navy, #0f172a);
 }
 
@@ -39,6 +42,10 @@
 
 @media screen and (max-width: 800px) {
   .page-header {
-    height: 200px;
+    min-height: 200px;        /* was: height: 200px */
+  }
+
+  .page-header__title {
+    font-size: clamp(1.7rem, 7vw, 2.2rem);  /* smaller on phones, so fewer titles wrap at all */
   }
 }
