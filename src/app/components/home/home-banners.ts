@@ -40,6 +40,14 @@ export const HOME_BANNERS: HomeBanner[] = [
     sky: "linear-gradient(#cbd0dc 0%, #b0b6c2 43%, #b0b4c0 73%, #9ca3ae 93%)",
     top: "#cbd0dc",
   },
+  {
+    image: "assets/images/running-pose-banner.webp",
+    alt: "Raph doing a Bulgarian split squat",
+    // sky: "linear-gradient(#c9cf8a 0%, #a9b66e 30%, #86974f 65%, #6f8340 100%)",
+    // top: "#c9cf8a",
+    sky: "linear-gradient(#cbd0dc 0%, #b0b6c2 43%, #b0b4c0 73%, #9ca3ae 93%)",
+    top: "#cbd0dc",
+  },
 ];
 
 const STORAGE_KEY = "activewithraph.banner";
