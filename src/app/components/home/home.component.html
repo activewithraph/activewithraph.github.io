@@ -5,6 +5,7 @@
     [style.--banner-top]="banner.top"
     [style.--img-top]="banner.imageTop ?? 0"
     [style.--img-bottom]="banner.imageBottom ?? 0"
+    [class.home-header--fade]="banner.fadeTop"
   >
     <div class="home-header__runner">
       <img [src]="banner.image" [alt]="banner.alt" width="1087" height="1446" />

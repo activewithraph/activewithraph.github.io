@@ -19,6 +19,8 @@ export interface HomeBanner {
   imageTop?: number;
   /** Empty space below the photo, in % of the photo's height. Default 0. Negative moves/grows it down. */
   imageBottom?: number;
+  /** Fade the top edge of the photo into the sky on phones. Only needed for photos with a leftover background. */
+  fadeTop?: boolean;
 }
 
 export const HOME_BANNERS: HomeBanner[] = [
@@ -27,6 +29,7 @@ export const HOME_BANNERS: HomeBanner[] = [
     alt: "Raph running in the rain",
     sky: "linear-gradient(#cbd0dc 0%, #b0b6c2 43%, #b0b4c0 73%, #9ca3ae 93%)",
     top: "#cbd0dc",
+    fadeTop: true,
   },
   {
     image: "assets/images/stretching-banner.webp",

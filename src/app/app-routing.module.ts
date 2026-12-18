@@ -1,5 +1,6 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
+import { StartCardioComponent } from "./components/start-cardio/start-cardio.component";
 import { BlogPostComponent } from "./components/blog/blog-post/blog-post.component";
 import { BlogComponent } from "./components/blog/blog.component";
 import { TrainComponent } from "./components/train/train.component";
@@ -34,6 +35,7 @@ const routes: Routes = [
   { path: "start", component: StartComponent },
   { path: "start/numbers", component: StartNumbersComponent },
   { path: "start/lifting", component: StartLiftingComponent },
+  { path: "start/cardio", component: StartCardioComponent },
 ];
 
 @NgModule({

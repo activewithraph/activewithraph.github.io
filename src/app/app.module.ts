@@ -26,6 +26,7 @@ import { BmiCalculatorComponent } from "./components/bmi-calculator/bmi-calculat
 import { HoldingBackComponent } from "./components/holding-back/holding-back.component";
 import { StartNumbersComponent } from "./components/start-numbers/start-numbers.component";
 import { StartLiftingComponent } from "./components/start-lifting/start-lifting.component";
+import { StartCardioComponent } from "./components/start-cardio/start-cardio.component";
 
 @NgModule({
   declarations: [
@@ -47,7 +48,8 @@ import { StartLiftingComponent } from "./components/start-lifting/start-lifting.
     HoldingBackComponent,
     StartComponent,
     StartNumbersComponent,
-    StartLiftingComponent
+    StartLiftingComponent,
+    StartCardioComponent
   ],
   imports: [
     BrowserModule,

@@ -130,10 +130,14 @@
 /* Narrow screens: text first, runner centred underneath */
 @media screen and (max-width: 900px) {
   .home-header {
-    --h: 270px;
+    --h: 270px;                          /* visible height of the runner part */
     height: auto;
-    margin-bottom: var(--gap-bottom); /* was: calc(var(--h) * 0.446) */
-    /* background: unchanged */
+    margin-bottom: calc(var(--h) * 0.446); /* room for the legs, shoe and shadow */
+    /* gradient only behind the runner part, so it lines up with the photo's sky;
+       the text area above gets the gradient's top colour */
+    background:
+      var(--banner-sky, linear-gradient(#cbd0dc 0%, #b0b6c2 43%, #b0b4c0 73%, #9ca3ae 93%)) left bottom / 100% var(--h) no-repeat,
+      var(--banner-top, #cbd0dc);
   }
 
   .home-header__top {
@@ -159,15 +163,18 @@
   .home-header__runner {
     order: 3;
     position: relative;
-    top: var(--gap-top);
     right: auto;
     align-self: center;
-    height: var(--h);
+    height: var(--h);                    /* the image itself overflows below */
     overflow: visible;
   }
 
   .home-header__runner img {
     height: var(--img-h);
+  }
+
+  /* only for photos that need it: fade the top edge into the sky */
+  .home-header--fade .home-header__runner img {
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%);
     mask-image: linear-gradient(to bottom, transparent 0, #000 9%);
   }

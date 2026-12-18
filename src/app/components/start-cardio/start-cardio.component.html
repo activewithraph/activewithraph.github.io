@@ -1,0 +1,206 @@
+<!-- Route: /start/cardio. Same template as the other /start pages.
+     Grey italic text (is-placeholder) is for you to replace with your own words, then remove the class.
+     The other text is a draft: change whatever you want. -->
+<div class="d-flex flex-column w-100 min-vh-100 align-items-center">
+  <div class="page-header d-flex w-100 flex-column">
+    <div class="page-header__top w-100 d-flex p-4">
+      <app-social-media-links></app-social-media-links>
+      <div class="spacer"></div>
+      <app-menu></app-menu>
+    </div>
+    <h1 class="page-header__title">Get moving</h1>
+  </div>
+
+  <main class="topic">
+    <div class="topic__back">
+      <a routerLink="/start">&larr; Find your starting point</a>
+    </div>
+
+    <p class="topic__lead is-placeholder">
+      What it did for me: running and cycling improved my endurance in
+      everything I do. Describe what you notice in your daily life, for example
+      on the stairs, in your energy or in your sleep.
+    </p>
+
+    <ol class="steps">
+      <li class="step">
+        <h2 class="step__title">Why get moving?</h2>
+        <p>
+          Moving regularly supports your heart, your lungs and your energy
+          levels. It doesn't have to be extreme: the World Health Organization
+          advises adults to aim for 150 to 300 minutes of moderate activity a
+          week. That is about 30 minutes on five days, and a brisk walk counts.
+        </p>
+        <p class="is-placeholder">
+          In your own words: why you started moving, and what changed for you.
+        </p>
+        <p>
+          <a
+            href="https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+            target="_blank"
+            rel="noopener"
+            >WHO guidelines on physical activity</a
+          >
+        </p>
+      </li>
+
+      <li class="step">
+        <h2 class="step__title">What counts as cardio?</h2>
+        <p>
+          Cardio is any rhythmic activity that gets your heart and breathing
+          going for a while. There are many ways to do it:
+        </p>
+        <ul class="bullets">
+          <li>Walking or hiking</li>
+          <li>Running</li>
+          <li>Cycling</li>
+          <li>Swimming</li>
+          <li>Rowing</li>
+          <li>Dancing</li>
+        </ul>
+        <p>
+          The best cardio is the one you enjoy, because that is the one you'll
+          keep doing. You don't need a gym or special equipment: a good pair of
+          shoes or a bike is enough to start.
+        </p>
+        <p class="is-placeholder">
+          What I do: running and cycling. Say why you chose them and how you
+          mix them.
+        </p>
+        <div class="photo-pair">
+          <figure class="photo">
+            <!-- Replace this div with:
+                 <img class="photo__img" src="assets/images/cardio-running.webp" width="640" height="800" loading="lazy" alt="Raph running" /> -->
+            <div class="photo__img photo__img--placeholder">Photo: running</div>
+            <figcaption class="is-placeholder">Running.</figcaption>
+          </figure>
+          <figure class="photo">
+            <!-- Replace this div with:
+                 <img class="photo__img" src="assets/images/cardio-cycling.webp" width="640" height="800" loading="lazy" alt="Raph cycling" /> -->
+            <div class="photo__img photo__img--placeholder">Photo: cycling</div>
+            <figcaption class="is-placeholder">Cycling.</figcaption>
+          </figure>
+        </div>
+      </li>
+
+      <li class="step">
+        <h2 class="step__title">Start easy and build up</h2>
+        <p>
+          Most beginners start too hard, too fast. A simple way to check how
+          hard you're working is the talk test:
+        </p>
+        <div class="talk" role="list">
+          <div class="talk__item talk__item--easy" role="listitem">
+            <span class="talk__name">Easy</span>
+            <span class="talk__text">You can chat comfortably.</span>
+          </div>
+          <div class="talk__item talk__item--moderate" role="listitem">
+            <span class="talk__name">Moderate</span>
+            <span class="talk__text">You can speak in short sentences.</span>
+          </div>
+          <div class="talk__item talk__item--hard" role="listitem">
+            <span class="talk__name">Hard</span>
+            <span class="talk__text">Talking is difficult.</span>
+          </div>
+        </div>
+        <p>
+          Most of your cardio should feel easy to moderate. Start with walking
+          or short, easy sessions, and build up gradually: first do a little
+          longer, and only later a little harder.
+        </p>
+        <details class="more">
+          <summary>Want to train with numbers?</summary>
+          <p>
+            If you like numbers, your heart rate shows how hard your body is
+            working. The calculator turns your age and resting heart rate into
+            heart rate zones, so you know what easy and hard mean for you.
+          </p>
+          <a class="step__link" routerLink="/tools/heart-rate-zones"
+            >Open the heart rate zones</a
+          >
+        </details>
+      </li>
+
+      <li class="step">
+        <h2 class="step__title">Make time and mix it in</h2>
+        <p>
+          Just like strength training, cardio works best when it's part of your
+          routine. Decide in advance when you'll move, and put it in your
+          calendar.
+        </p>
+        <p>
+          Cardio and strength training go well together. Here is what a simple
+          week can look like:
+        </p>
+        <figure
+          class="week"
+          role="img"
+          aria-label="A week with strength training on Monday and Thursday, and cardio on Tuesday and Saturday. The other three days are rest days."
+        >
+          <ol class="week__days" aria-hidden="true">
+            <li class="week__day week__day--train">Mon</li>
+            <li class="week__day week__day--cardio">Tue</li>
+            <li class="week__day">Wed</li>
+            <li class="week__day week__day--train">Thu</li>
+            <li class="week__day">Fri</li>
+            <li class="week__day week__day--cardio">Sat</li>
+            <li class="week__day">Sun</li>
+          </ol>
+          <figcaption class="week__caption" aria-hidden="true">
+            <span class="week__legend">
+              <span class="week__key"></span> Strength
+            </span>
+            <span class="week__legend">
+              <span class="week__key week__key--cardio"></span> Cardio
+            </span>
+            <span class="week__legend week__legend--note">
+              Just an example: pick the days that fit your week.
+            </span>
+          </figcaption>
+        </figure>
+        <details class="more">
+          <summary>What my week looks like</summary>
+          <p class="is-placeholder">
+            Your own week, for example: which days you run or cycle, how long a
+            session takes, and how it fits around your strength training.
+          </p>
+        </details>
+      </li>
+
+      <li class="step">
+        <h2 class="step__title">Give your body time to rest</h2>
+        <p>
+          Your body needs time to recover from cardio too. It's what lets you
+          keep going without getting hurt.
+        </p>
+        <p>
+          How often you can train depends on the type. Walking is gentle enough
+          to do every day. Running is harder on your muscles, tendons and
+          joints, so give yourself rest days in between. Cycling and swimming
+          are easier on the body, and a good way to add variety.
+        </p>
+        <p>
+          Build up gradually, don't increase your distance or speed too fast,
+          and listen to your body. A little tiredness is normal. Pain that
+          doesn't go away is a sign to take it easy.
+        </p>
+        <p>
+          Remember, just like with lifting: you get fitter during recovery, not
+          while you're moving.
+        </p>
+      </li>
+    </ol>
+
+    <div class="next">
+      <p class="next__label">Next step</p>
+      <a class="next__btn" routerLink="/start">Back to your starting point</a>
+    </div>
+
+    <p class="general-medical-start__note">
+      This is my experience, not medical advice. If you have a health condition,
+      check with your doctor before you start.
+    </p>
+  </main>
+
+  <app-footer class="w-100 mt-auto"></app-footer>
+</div>
