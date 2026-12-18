@@ -15,6 +15,10 @@ export interface HomeBanner {
   alt: string;
   sky: string;
   top: string;
+  /** Empty space above the photo, in % of the photo's height. Default 0. Negative moves/grows it up. */
+  imageTop?: number;
+  /** Empty space below the photo, in % of the photo's height. Default 0. Negative moves/grows it down. */
+  imageBottom?: number;
 }
 
 export const HOME_BANNERS: HomeBanner[] = [
@@ -31,6 +35,8 @@ export const HOME_BANNERS: HomeBanner[] = [
     // top: "#c9cf8a",
     sky: "linear-gradient(#cbd0dc 0%, #b0b6c2 43%, #b0b4c0 73%, #9ca3ae 93%)",
     top: "#cbd0dc",
+    imageTop: 10,
+    imageBottom: 10,
   },
   {
     image: "assets/images/bulgarian-banner.webp",
@@ -39,6 +45,8 @@ export const HOME_BANNERS: HomeBanner[] = [
     // top: "#c9cf8a",
     sky: "linear-gradient(#cbd0dc 0%, #b0b6c2 43%, #b0b4c0 73%, #9ca3ae 93%)",
     top: "#cbd0dc",
+    imageTop: 10,
+    imageBottom: 10,
   },
   {
     image: "assets/images/running-pose-banner.webp",
@@ -47,6 +55,8 @@ export const HOME_BANNERS: HomeBanner[] = [
     // top: "#c9cf8a",
     sky: "linear-gradient(#cbd0dc 0%, #b0b6c2 43%, #b0b4c0 73%, #9ca3ae 93%)",
     top: "#cbd0dc",
+    imageTop: 10,
+    imageBottom: 3,
   },
 ];
 

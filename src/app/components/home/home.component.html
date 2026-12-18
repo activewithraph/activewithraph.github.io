@@ -3,6 +3,8 @@
     class="home-header d-flex w-100 flex-column"
     [style.--banner-sky]="banner.sky"
     [style.--banner-top]="banner.top"
+    [style.--img-top]="banner.imageTop ?? 0"
+    [style.--img-bottom]="banner.imageBottom ?? 0"
   >
     <div class="home-header__runner">
       <img [src]="banner.image" [alt]="banner.alt" width="1087" height="1446" />
@@ -39,7 +41,16 @@
     <a class="door door--main" routerLink="/start">
       <div class="door__photo">
         <!-- route icon: a start point, a path and a goal -->
-        <svg class="door__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          class="door__icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <circle cx="6" cy="19" r="3" />
           <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
           <circle cx="18" cy="5" r="3" />
@@ -48,7 +59,10 @@
       <div class="door__body">
         <h2 class="door__name">Find your starting point</h2>
         <!-- placeholder text: write your own -->
-        <p class="door__text">Get and understand your numbers, learn to lift at home, choose your cardio and keep going.</p>
+        <p class="door__text">
+          Get and understand your numbers, learn to lift at home, choose your
+          cardio and keep going.
+        </p>
         <span class="door__more">Take the first step</span>
       </div>
     </a>
@@ -57,7 +71,16 @@
     <a class="door" routerLink="/holding-back">
       <div class="door__photo">
         <!-- question icon -->
-        <svg class="door__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          class="door__icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <circle cx="12" cy="12" r="10" />
           <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
           <path d="M12 17h.01" />
@@ -66,7 +89,9 @@
       <div class="door__body">
         <h2 class="door__name">What's holding you back?</h2>
         <!-- placeholder text: write your own -->
-        <p class="door__text">The misconceptions, doubts and taboos that keep people from starting.</p>
+        <p class="door__text">
+          The misconceptions, doubts and taboos that keep people from starting.
+        </p>
         <span class="door__more">Read why</span>
       </div>
     </a>

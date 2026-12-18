@@ -10,29 +10,40 @@
    1.446x the banner height and 0.446x of the banner height sticks out below it. */
 
 .home-header {
-  --h: 500px;                            /* banner height: the only number you need to change */
-  --img-h: calc(var(--h) * 1.446);       /* 1446 / 1000 */
+  --h: 500px; /* banner height: the only number you need to change */
+  --frame-h: calc(var(--h) * 1.446); /* the full photo frame: 1446 / 1000 */
+  --frame-w: calc(var(--frame-h) * 1087 / 1446);
+  /* the photo itself, after the optional top and bottom margins */
+  --img-h: calc(
+    var(--frame-h) * (100 - var(--img-top, 0) - var(--img-bottom, 0)) / 100
+  );
   position: relative;
   height: var(--h);
-  margin-bottom: calc(var(--h) * 0.446); /* room for the legs, shoe and shadow */
-  background: var(--banner-sky, linear-gradient(#cbd0dc 0%, #b0b6c2 43%, #b0b4c0 73%, #9ca3ae 93%));
+  margin-bottom: calc(
+    var(--h) * 0.446
+  ); /* room for the legs, shoe and shadow */
+  background: var(
+    --banner-sky,
+    linear-gradient(#cbd0dc 0%, #b0b6c2 43%, #b0b4c0 73%, #9ca3ae 93%)
+  );
 }
 
-/* Runner, positioned from the top-right of the banner */
+/* The frame never changes; the photo is placed inside it */
 .home-header__runner {
   position: absolute;
   top: 0;
   right: 10%;
-  width: calc(var(--img-h) * 1087 / 1446);
-  height: var(--img-h);
+  width: var(--frame-w);
+  height: var(--frame-h);
   z-index: 1;
   pointer-events: none;
 }
 
 .home-header__runner img {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: auto;
+  height: var(--img-h);
+  margin: calc(var(--frame-h) * var(--img-top, 0) / 100) auto 0; /* top margin, centred */
 }
 
 .home-header__top {
@@ -119,12 +130,10 @@
 /* Narrow screens: text first, runner centred underneath */
 @media screen and (max-width: 900px) {
   .home-header {
-    --h: 270px;                          /* visible height of the runner part */
+    --h: 270px;
     height: auto;
-    margin-bottom: calc(var(--h) * 0.446);
-    /* gradient only behind the runner part, so it lines up with the photo's sky;
-       the text area above gets the gradient's top colour */
-    background: var(--banner-sky, linear-gradient(#cbd0dc 0%, #b0b6c2 43%, #b0b4c0 73%, #9ca3ae 93%)) left bottom / 100% var(--h) no-repeat, var(--banner-top, #cbd0dc);
+    margin-bottom: var(--gap-bottom); /* was: calc(var(--h) * 0.446) */
+    /* background: unchanged */
   }
 
   .home-header__top {
@@ -147,24 +156,22 @@
     margin-right: auto;
   }
 
-
   .home-header__runner {
     order: 3;
     position: relative;
+    top: var(--gap-top);
     right: auto;
     align-self: center;
-    height: var(--h);                    /* the image itself overflows below */
+    height: var(--h);
     overflow: visible;
   }
 
   .home-header__runner img {
     height: var(--img-h);
-    /* the photo's top edge now sits mid-header, so fade it in */
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%);
     mask-image: linear-gradient(to bottom, transparent 0, #000 9%);
   }
 }
-
 
 /* ======================= The two doors ======================= */
 
@@ -206,7 +213,9 @@
   background: var(--color-bg, #ffffff);
   text-decoration: none;
   color: var(--color-text, #1e293b);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 /* Hover: the tile lifts a little and gets a soft shadow (as on the original pillars) */
