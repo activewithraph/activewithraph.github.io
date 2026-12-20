@@ -39,36 +39,6 @@
   <h2 class="doors-title">Not sure how to start your fitness journey?</h2>
 
   <section class="doors mb-5" aria-label="Where to begin">
-    <a class="door door--main" routerLink="/start">
-      <div class="door__photo">
-        <!-- route icon: a start point, a path and a goal -->
-        <svg
-          class="door__icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="6" cy="19" r="3" />
-          <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
-          <circle cx="18" cy="5" r="3" />
-        </svg>
-      </div>
-      <div class="door__body">
-        <h2 class="door__name">Find your starting point</h2>
-        <!-- placeholder text: write your own -->
-        <p class="door__text">
-          Get and understand your numbers, learn to lift at home, choose your
-          cardio and keep going.
-        </p>
-        <span class="door__more">Take the first step</span>
-      </div>
-    </a>
-
-    <!-- TODO: add the route /holding-back and write the page -->
     <a class="door" routerLink="/holding-back">
       <div class="door__photo">
         <!-- question icon -->
@@ -88,12 +58,40 @@
         </svg>
       </div>
       <div class="door__body">
-        <h2 class="door__name">What's holding you back?</h2>
+        <h2 class="door__name">Clear your doubts</h2>
         <!-- placeholder text: write your own -->
         <p class="door__text">
-          The misconceptions, doubts and taboos that keep people from starting.
+          Myths, doubts, and unwritten rules that keep beginners stuck.
         </p>
-        <span class="door__more">Read why</span>
+        <span class="door__more">Get answers</span>
+      </div>
+    </a>
+
+    <a class="door door--main" routerLink="/start">
+      <div class="door__photo">
+        <!-- route icon: a start point, a path and a goal -->
+        <svg
+          class="door__icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+          <line x1="4" y1="22" x2="4" y2="15" />
+        </svg>
+      </div>
+      <div class="door__body">
+        <h2 class="door__name">Get started</h2>
+        <!-- placeholder text: write your own -->
+        <p class="door__text">
+          Know and understand your numbers, learn to lift at home, and pick
+          cardio you'll stick with.
+        </p>
+        <span class="door__more">Take the first step</span>
       </div>
     </a>
   </section>

@@ -240,13 +240,42 @@
 }
 
 .door__name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin: 0 0 10px;
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 800;
   line-height: 1.15;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  text-transform: none;
+  letter-spacing: 0;   
   color: var(--color-navy, #0f172a);
+}
+
+/* Numbered tiles: an orange disc with the number to the left of the title.
+   The numbers come from a CSS counter, so the HTML does not change. */
+.doors {
+  counter-reset: door;
+}
+
+.door {
+  counter-increment: door;
+}
+
+.door__name::before {
+  content: counter(door);
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-accent-bright, #ff5a36);
+  color: var(--color-navy, #0f172a);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0;
 }
 
 .door__text {
