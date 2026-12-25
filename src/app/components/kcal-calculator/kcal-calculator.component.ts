@@ -63,8 +63,8 @@ export class KcalCalculatorComponent implements OnDestroy {
   ];
 
   readonly modeOptions: { value: StartMode; label: string }[] = [
-    { value: 'calculate', label: 'Work out my kcal' },
-    { value: 'known', label: 'I know my kcal' },
+    { value: 'calculate', label: 'Work out my calories' },
+    { value: 'known', label: 'I know my calories' },
   ];
 
   readonly styleOptions: { value: EatingStyle; title: string; text: string }[] = [

@@ -18,8 +18,8 @@ and how to ask for changes. It describes the code as it was first written; if yo
 
 The macro calculator is now part of this component. At the top the visitor chooses:
 
-- **Work out my kcal** (default): steps 1 to 4 below, then the macro focus as step 5.
-- **I know my kcal**: one card with units, kcal (1,000 to 6,000) and weight, then the macro focus as step 2.
+- **Work out my calories** (default): steps 1 to 4 below, then the macro focus as step 5.
+- **I know my calories**: one card with units, kcal (1,000 to 6,000) and weight, then the macro focus as step 2.
 
 The result card shows the kcal target and its breakdown first, then the macros under it (share bar, one row each for
 protein, carbs and fat, and a line about the protein). In the second path it shows only the macros, based on the kcal typed.
